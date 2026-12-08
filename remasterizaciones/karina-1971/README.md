@@ -1,0 +1,18 @@
+# Karina, Eurovisión 1971 («En un mundo nuevo») en 4K a 50 fps con IA
+
+Código de la remasterización de la actuación de Karina en Eurovisión 1971 (1440×1080, 50 fps) con Real-ESRGAN, restauración de caras con CodeFormer y RIFE, ejecutada en local sobre Apple Silicon, y scripts y datos de la evaluación.
+
+El archivo `remaster_karina_1971.zip` está protegido con contraseña. Para obtenerla, escribe al autor: **javier.ortiz@ua.es**.
+
+## Contenido
+- `remaster4k.py`: proceso principal (modo caras, rampa de peso por tamaño de cara; `--recorte no` por defecto).
+- `rife/`: interpolación 25 → 50 fps, acabado de color y audio.
+- `karina_final_enfocado.command`: pipeline final (rampa 40-90, enfoque de luminancia, RIFE).
+- `karina_antes_despues.command` y `karina_filtros.sh`: vídeos de antes y después (imagen partida y lado a lado).
+- `karina_prueba_*.command`, `karina_rife_sin_suavizar.command`: pruebas de variantes.
+- `estudio/`: scripts de medida y figuras, y `metricas.json` / `resumen.json` (48 fotogramas, uno cada 4 s).
+- `informe_web/`: fuente del informe técnico (HTML y figuras).
+
+No se incluye material audiovisual: los derechos pertenecen a sus titulares. Uso exclusivamente docente y de investigación, sin ánimo de lucro.
+
+Los pesos de los modelos no se incluyen; se descargan de sus repositorios oficiales. Licencias: CodeFormer (S-Lab) solo para uso no comercial; Real-ESRGAN (BSD-3-Clause); RIFE (MIT).
