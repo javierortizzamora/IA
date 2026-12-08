@@ -16,3 +16,6 @@ El archivo `remaster_karina_1971.zip` está protegido con contraseña. Para obte
 No se incluye material audiovisual: los derechos pertenecen a sus titulares. Uso exclusivamente docente y de investigación, sin ánimo de lucro.
 
 Los pesos de los modelos no se incluyen; se descargan de sus repositorios oficiales. Licencias: CodeFormer (S-Lab) solo para uso no comercial; Real-ESRGAN (BSD-3-Clause); RIFE (MIT).
+
+## Página web y recorte (añadido)
+`web_y_recorte_karina_1971.zip` (misma contraseña): `karina_recortar.command` (recorte con fundidos), `karina_web_videos.command` (vídeos de la página), `karina_antes_despues.command` y el código fuente de la página (`index.html`, `head.html`, `body.html`).
