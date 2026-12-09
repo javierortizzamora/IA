@@ -1,6 +1,7 @@
 # Restauración 4K con IA de material de televisión
 
 Código de los trabajos de remasterización con inteligencia artificial de Javier Ortiz Zamora (Universidad de Alicante).
+https://javierortizzamora.es
 
 Todo el código está en archivos protegidos con contraseña. Para obtenerla, escribe al autor: **javier.ortiz@ua.es**.
 
