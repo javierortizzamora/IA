@@ -19,3 +19,6 @@ Los pesos de los modelos no se incluyen; se descargan de sus repositorios oficia
 
 ## Página web y recorte (añadido)
 `web_y_recorte_karina_1971.zip` (misma contraseña): `karina_recortar.command` (recorte con fundidos), `karina_web_videos.command` (vídeos de la página), `karina_antes_despues.command` y el código fuente de la página (`index.html`, `head.html`, `body.html`).
+
+## Extras (diciembre de 2026)
+`extras_karina_1971.zip` (misma contraseña): versiones finales de los scripts de recorte y rótulos, recuento de caras por tamaño (`recuento/`), Short vertical 9:16 con seguimiento horizontal y sin zoom (`short/`), miniaturas de YouTube y de Short (`miniaturas/`) y la fuente del informe PDF v3 con el esquema del umbral de caras (`informe_web/`).
