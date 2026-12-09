@@ -1,6 +1,7 @@
-# [Karina, Eurovisión 1971 («En un mundo nuevo») en 4K a 50 fps con IA] (https://javierortizzamora.es/restauracion-ia-karina-eurovision-1971/)
+# Karina, Eurovisión 1971 («En un mundo nuevo») en 4K a 50 fps con IA 
 
 Código de la remasterización de la actuación de Karina en Eurovisión 1971 (1440×1080, 50 fps) con Real-ESRGAN, restauración de caras con CodeFormer y RIFE, ejecutada en local sobre Apple Silicon, y scripts y datos de la evaluación.
+Visita la web (https://javierortizzamora.es/restauracion-ia-karina-eurovision-1971/)
 
 El archivo `remaster_karina_1971.zip` está protegido con contraseña. Para obtenerla, escribe al autor: **javier.ortiz@ua.es**.
 
