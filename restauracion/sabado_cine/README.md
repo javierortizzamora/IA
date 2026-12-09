@@ -1,6 +1,7 @@
 # Sábado Cine (TVE, 1989) en 4K con IA
 
 Código, informe técnico e imágenes del remaster de la cabecera de *Sábado Cine* (TVE, 1989): limpieza de artefactos, superresolución con Real-ESRGAN, paso de 29,97 a 59,94 fps con RIFE 4.9, enfoque final y restauración del audio.
+https://javierortizzamora.es/restauracion-ia-sabado-cine-1989/
 
 El archivo `sabado_cine_1989.zip` está protegido con contraseña. Para obtenerla, escribe al autor: **javier.ortiz@ua.es**.
 
