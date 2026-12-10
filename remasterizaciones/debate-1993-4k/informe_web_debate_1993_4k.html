@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restauración del debate González–Aznar, 1993 en 4K · Javier Ortiz Zamora</title>
+<meta name="description" content="Informe técnico de Javier Ortiz Zamora (Universidad de Alicante): el debate González–Aznar de 1993 restaurado con IA a 4K y 50 fps, con el método, las medidas y la bibliografía.">
+<link rel="canonical" href="https://javierortizzamora.es/debate-1993-aznar-gonzalez/">
+<style>body{margin:0}</style></head><body>
+<!-- Copia del informe web publicado en https://javierortizzamora.es/debate-1993-aznar-gonzalez/ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&#038;display=swap" rel="stylesheet">
+<style>
+#jr{
+  --negro:#000;--gris:#f5f5f7;--tinta:#1d1d1f;--sec:#6e6e73;--sec-osc:#a1a1a6;
+  --azul:#0071e3;--azul-claro:#2997ff;--linea:#d2d2d7;
+  width:100vw;position:relative;left:50%;margin-left:-50vw;overflow-x:clip;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter Tight","Helvetica Neue",Arial,sans-serif;
+  color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased;
+  font-size:17px;line-height:1.55;letter-spacing:-.005em;text-align:left
+}
+#jr *,#jr *::before,#jr *::after{box-sizing:border-box}
+#jr h1,#jr h2,#jr h3,#jr h4,#jr p,#jr ul,#jr ol,#jr figure,#jr pre{margin:0;padding:0;font-family:inherit;color:inherit;text-transform:none;font-style:normal}
+#jr a{color:var(--azul);text-decoration:underline;text-underline-offset:2px;box-shadow:none}
+#jr a:hover{text-decoration-thickness:2px}
+#jr img,#jr video{display:block;max-width:100%;height:auto;border:0}
+#jr :focus-visible{outline:3px solid var(--azul-claro);outline-offset:3px;border-radius:6px}
+#jr .salto{position:absolute;left:12px;top:-60px;z-index:80;background:#fff;color:var(--tinta);padding:10px 16px;border-radius:10px;text-decoration:none}
+#jr .salto:focus{top:58px}
+#jr .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Barra */
+#jr .nav{position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:60;min-height:48px;
+  background:rgba(0,0,0,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#f5f5f7}
+#jr .nav-in{max-width:1024px;min-height:48px;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+#jr .nav-marca{font-size:15px;font-weight:600;white-space:nowrap;color:#f5f5f7;text-decoration:none}
+#jr .nav ul{list-style:none;display:flex;align-items:center;gap:22px;font-size:13px;flex-wrap:wrap}
+#jr .nav ul a{color:#f5f5f7;opacity:.85;text-decoration:none;padding:6px 0;display:inline-block}
+#jr .nav ul a:hover{opacity:1;text-decoration:underline}
+#jr .nav .cta{opacity:1;background:var(--azul);border-radius:980px;padding:4px 12px}
+@media (max-width:760px){#jr .nav li:not(.li-cta){display:none}}
+
+/* Portada */
+#jr .hero{background:#000;color:#f5f5f7;text-align:center;padding:clamp(52px,8vw,96px) 22px clamp(40px,6vw,72px);position:relative;overflow:hidden}
+#jr .hero::after{content:"";position:absolute;left:50%;top:40%;width:min(1100px,120vw);height:70%;transform:translateX(-50%);
+  background:radial-gradient(30% 45% at 30% 55%,rgba(41,151,255,.22),transparent),radial-gradient(30% 45% at 70% 55%,rgba(255,90,60,.18),transparent);pointer-events:none}
+#jr .hero > *{position:relative;z-index:1}
+#jr .pre{display:block;font-size:15px;font-weight:600;color:var(--sec-osc);letter-spacing:.02em;text-transform:uppercase}
+#jr .hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:700;line-height:1.06;letter-spacing:-.03em;margin:12px auto 0;max-width:20ch;
+  background:linear-gradient(180deg,#fff 40%,#a1a1a6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#jr .hero .sub{max-width:46ch;margin:18px auto 0;font-size:clamp(17px,1.8vw,20px);line-height:1.45;color:#e8e8ed}
+#jr .hero .autor{margin-top:14px;font-size:14px;color:var(--sec-osc)}
+#jr .hero .autor a{color:var(--azul-claro)}
+#jr .aviso{max-width:780px;margin:0 auto;font-size:15px;color:var(--sec);padding:0 22px 40px}
+#jr .aviso a{color:var(--azul)}
+#jr .contacto{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:20px}
+#jr .ctas{display:flex;gap:16px 28px;justify-content:center;align-items:center;margin-top:28px;flex-wrap:wrap}
+#jr .btn{display:inline-block;background:var(--azul);color:#fff;font-size:17px;font-weight:500;border-radius:980px;padding:11px 22px;text-decoration:none}
+#jr .btn:hover{background:#0077ed;text-decoration:none}
+#jr .hero .enlace{color:var(--azul-claro)}
+#jr .hero .slider{margin:clamp(32px,5vw,52px) auto 0;max-width:960px}
+
+/* Antes/después con deslizador */
+#jr .slider{position:relative}
+#jr .ad{position:relative;overflow:hidden;border-radius:18px;background:#000;aspect-ratio:16/9}
+#jr .ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#jr .ad .despues{clip-path:inset(0 0 0 var(--pos,50%))}
+#jr .ad .linea{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+#jr .ad .lbl{position:absolute;top:12px;font-size:13px;font-weight:600;background:rgba(0,0,0,.65);color:#fff;padding:4px 10px;border-radius:980px}
+#jr .ad .lbl.a{left:12px}#jr .ad .lbl.b{right:12px}
+#jr .slider label{display:block;margin-top:14px;font-size:14px;color:var(--sec-osc)}
+#jr .slider input[type=range]{width:100%;margin-top:6px;accent-color:var(--azul-claro);min-height:28px}
+#jr .claro .slider label{color:var(--sec)}
+#jr .claro .slider input[type=range]{accent-color:var(--azul)}
+
+/* Cifras */
+#jr .cifras{background:var(--gris)}
+#jr .cifras ul{list-style:none;max-width:1024px;margin:0 auto;padding:clamp(36px,5vw,56px) 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px}
+#jr .cifras b{display:block;font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+#jr .cifras span{display:block;font-size:15px;color:var(--sec);margin-top:4px}
+
+/* Secciones */
+#jr .sec{padding:clamp(56px,8vw,96px) 22px}
+#jr .sec.gris{background:var(--gris)}
+#jr .sec.oscura{background:#000;color:#f5f5f7}
+#jr .in{max-width:780px;margin:0 auto}
+#jr .ancho{max-width:1024px;margin:0 auto}
+#jr .num{display:block;font-size:14px;font-weight:600;color:var(--sec);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+#jr .oscura .num{color:var(--sec-osc)}
+#jr h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;line-height:1.12;letter-spacing:-.025em;margin-bottom:20px}
+#jr h3{font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.25;letter-spacing:-.015em;margin:40px 0 12px}
+#jr h4{font-size:17px;font-weight:600}
+#jr p + p{margin-top:14px}
+#jr .entrada{font-size:19px;line-height:1.5;color:var(--sec)}
+#jr .oscura .entrada{color:var(--sec-osc)}
+#jr .lista{padding-left:1.2em;margin-top:12px}
+#jr .lista li{margin-top:8px}
+#jr code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px}
+#jr .oscura code{background:rgba(255,255,255,.12)}
+
+/* Tabla */
+#jr .tabla{overflow-x:auto;margin-top:24px;border-radius:14px;border:1px solid var(--linea);background:#fff}
+#jr table{border-collapse:collapse;width:100%;font-size:15px;min-width:620px}
+#jr caption{text-align:left;font-size:14px;color:var(--sec);padding:12px 16px;caption-side:bottom}
+#jr th,#jr td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linea)}
+#jr thead th{font-size:13px;font-weight:600;color:var(--sec);background:#fbfbfd}
+#jr tbody th{font-weight:600}
+#jr tbody tr:last-child > *{border-bottom:0}
+#jr td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+#jr tr.final{background:#f2f8ff}
+
+/* Comparadores y vídeos */
+#jr .comp,#jr .vid{margin-top:40px}
+#jr .comp-t{font-size:19px;font-weight:600}
+#jr .comp-d{color:var(--sec);font-size:15px;margin-top:4px}
+#jr .oscura .comp-d,#jr .oscura .ayuda,#jr .oscura .vid figcaption{color:var(--sec-osc)}
+#jr .marco{position:relative;margin-top:14px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
+#jr .marco video{width:100%;height:100%;object-fit:contain;background:#000}
+#jr .etiqueta{position:absolute;left:12px;top:12px;font-size:13px;font-weight:600;background:rgba(0,0,0,.65);color:#fff;padding:4px 10px;border-radius:980px;pointer-events:none}
+#jr .selector{border:0;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#jr .selector legend{font-size:13px;color:var(--sec);margin-bottom:8px;padding:0;float:left;width:100%}
+#jr .oscura .selector legend{color:var(--sec-osc)}
+#jr .op{position:relative;display:inline-flex}
+#jr .op input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+#jr .op span{display:inline-block;font-size:14px;padding:8px 14px;border-radius:980px;border:1px solid var(--linea);background:#fff;color:var(--tinta);min-height:36px}
+#jr .op input:checked + span{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+#jr .oscura .op span{background:transparent;color:#f5f5f7;border-color:#424245}
+#jr .oscura .op input:checked + span{background:#f5f5f7;color:#000;border-color:#f5f5f7}
+#jr .op input:focus-visible + span{outline:3px solid var(--azul-claro);outline-offset:2px}
+#jr .ayuda{font-size:15px;color:var(--sec);margin-top:10px;min-height:1.5em}
+#jr .vid figcaption{font-size:15px;color:var(--sec);margin-top:12px}
+#jr .vid figcaption strong{color:inherit;font-weight:600}
+#jr .vid figcaption strong{color:var(--tinta)}
+#jr .oscura .vid figcaption a{color:var(--azul-claro)}
+#jr .oscura .vid figcaption strong{color:#f5f5f7}
+#jr .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px}
+#jr .img{margin-top:32px}
+#jr .img img{border-radius:14px}
+#jr .img figcaption{font-size:15px;color:var(--sec);margin-top:10px}
+
+/* Diagrama del pipeline */
+#jr .pipe{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+#jr .pipe li{counter-increment:p;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:16px;position:relative}
+#jr .pipe li::before{content:counter(p);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tinta);color:#fff;font-size:13px;font-weight:600;margin-bottom:10px}
+#jr .pipe b{display:block;font-size:16px}
+#jr .pipe span{display:block;font-size:14px;color:var(--sec);margin-top:4px}
+#jr .salida{margin-top:14px;font-size:15px;color:var(--sec)}
+
+/* Código */
+#jr details{margin-top:16px;border:1px solid var(--linea);border-radius:14px;background:#fff}
+#jr summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:16px}
+#jr summary:focus-visible{outline-offset:-3px}
+#jr pre{overflow-x:auto;background:#1d1d1f;color:#f5f5f7;padding:18px;border-radius:0 0 13px 13px;font-size:13px;line-height:1.5;tab-size:4}
+#jr pre code{background:none;padding:0;font-size:inherit;color:inherit}
+
+/* Nota y referencias */
+#jr .nota{background:#fff8e6;border-left:4px solid #b36b00;padding:14px 18px;border-radius:8px;margin-top:20px;font-size:16px}
+#jr .refs{padding-left:1.6em;margin-top:16px;font-size:15px}
+#jr .refs li{margin-top:10px}
+#jr .final-t{text-align:center}
+#jr .final-t .entrada{max-width:46ch;margin:0 auto}
+#jr .pie{background:var(--gris);font-size:13px;color:var(--sec);padding:28px 22px}
+#jr .pie p{max-width:1024px;margin:0 auto}
+#jr .pie p + p{margin-top:8px}
+#jr .pie a{color:var(--azul)}
+@media (prefers-reduced-motion:reduce){#jr *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+#jr .in{max-width:1024px}#jr .ancho>p,#jr .ancho .entrada,#jr .in .entrada{max-width:none!important}#jr .aviso{max-width:1024px}#jr figcaption,#jr .ayuda,#jr .pie p{max-width:none}
+#jr .sec{padding:clamp(28px,4vw,48px) 22px}#jr .num{margin-bottom:4px}
+</style>
+<div id="jr" lang="es">
+<a class="salto" href="#jr-contenido">Saltar al contenido</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="nav-marca" href="https://javierortizzamora.es/">Javier Ortiz Zamora</a>
+    <nav aria-label="Secciones de la investigación">
+      <ul>
+        <li><a href="#jr-ver">Antes y después</a></li>
+        <li><a href="#jr-versiones">Estudio previo</a></li>
+        <li><a href="#jr-pipeline">Pipeline</a></li>
+        <li><a href="#jr-resultados">Resultados</a></li>
+        <li><a href="#jr-limites">Limitaciones</a></li>
+        <li><a href="#jr-bibliografia">Bibliografía</a></li>
+        <li class="li-cta"><a class="cta" href="#jr-ver">Ver la restauración</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="jr-contenido" tabindex="-1">
+<section class="hero" aria-labelledby="jr-h1">
+  <span class="pre">Investigación · Restauración de archivo con IA</span>
+  <h1 id="jr-h1">Restauración del debate González–Aznar, 1993 en 4K.</h1>
+  <p class="sub">Un vídeo de 768×576 píxeles llevado a 3840×2160 y 50 fotogramas por segundo, con las caras restauradas, el color convertido sin etalonaje y el audio nivelado. Debajo, el original y la restauración se reproducen a la vez.</p>
+  <p class="autor">Por <a href="mailto:javier.ortiz@ua.es">Javier Ortiz Zamora<span class="sr"> (escribir un correo a javier.ortiz@ua.es)</span></a> · Universidad de Alicante · Debate de 1993</p>
+  <div class="ctas">
+    <a class="btn" href="#jr-ver">Ver la restauración final</a>
+  </div>
+
+<div id="jr-ver" style="margin-top:clamp(32px,5vw,52px)">
+  <style>#jr #jr-par{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1280px;margin:0 auto}#jr #jr-par .marco{margin-top:0;aspect-ratio:1440/1080}@media(max-width:560px){#jr #jr-par{grid-template-columns:1fr}}#jr .jr-ctl{display:flex;align-items:center;gap:14px;max-width:1280px;margin:14px auto 0;color:#f5f5f7}#jr .jr-ctl button{appearance:none;border:0;border-radius:980px;background:#0071e3;color:#fff;font:600 15px/1 'Inter Tight',system-ui,sans-serif;padding:11px 20px;cursor:pointer}#jr .jr-ctl button.sec2{background:rgba(255,255,255,.14)}#jr .jr-ctl input[type=range]{flex:1;min-width:80px;accent-color:#0071e3}#jr .jr-ctl output{font-variant-numeric:tabular-nums;font-size:14px;min-width:88px;text-align:right}</style>
+  <div id="jr-par">
+    <div class="marco"><video id="jr-vo" muted playsinline preload="auto" poster="https://javierortizzamora.es/wp-content/uploads/2026/12/debate1993n-card_original.jpg" aria-label="Fragmento original"><source src="https://javierortizzamora.es/wp-content/uploads/2026/12/debate1993n-video_original.mp4" type="video/mp4"></video><span class="etiqueta">Original</span></div>
+    <div class="marco"><video id="jr-vr" playsinline preload="auto" poster="https://javierortizzamora.es/wp-content/uploads/2026/12/debate1993n-card_final.jpg" aria-label="Fragmento restaurado en 4K"><source src="https://javierortizzamora.es/wp-content/uploads/2026/12/debate1993n-video_restaurado.mp4" type="video/mp4"></video><span class="etiqueta">Restaurado 4K</span></div>
+  </div>
+  <div class="jr-ctl" role="group" aria-label="Control de los dos vídeos">
+    <button type="button" id="jr-play" aria-label="Reproducir los dos vídeos">▶ Reproducir</button>
+    <input type="range" id="jr-seek" min="0" max="1000" value="0" aria-label="Posición en los dos vídeos">
+    <output id="jr-time">0:00 / 1:35</output>
+    <button type="button" id="jr-mute" class="sec2" aria-pressed="false">Sonido: restaurado</button>
+  </div>
+  <p class="ayuda" style="text-align:center;margin-top:10px">Los dos vídeos se mueven a la vez. Izquierda, el original (768×576, 25 fps); derecha, la restauración (4K y 50 fps, aquí reducida a 1080p).</p>
+</div>
+</section>
+
+<section class="cifras" aria-label="El trabajo en cifras">
+  <ul>
+    <li><b>768×576 → 4K</b><span>A 3840×2160, con el 4:3 centrado (2880×2160 de imagen) y sin recorte</span></li>
+    <li><b>50 fps</b><span>Cálculo a 25 fps y fotogramas intermedios con RIFE</span></li>
+    <li><b>×7,4</b><span>Nitidez media frente al original ampliado (laplaciano, 47 fotogramas)</span></li>
+    <li><b>ΔE 1,64</b><span>Diferencia de color media con el original, sin etalonaje</span></li>
+    <li><b>4752</b><span>Fotogramas a 50 fps (95,04 s)</span></li>
+    <li><b>52,3 min</b><span>Restauración de los 95 s, más 22,4 min de interpolación</span></li>
+  </ul>
+  <p class="aviso">Trabajo desarrollado por Javier Ortiz Zamora (Universidad de Alicante) con material de archivo del debate de 1993, cuyos derechos pertenecen a sus titulares. Uso exclusivo en docencia e investigación universitaria. <a href="#jr-derechos">Más información sobre autoría y derechos</a>.</p>
+</section>
+
+<section class="sec" aria-labelledby="jr-s1">
+  <div class="in">
+    <span class="num">1 · Objetivo y alcance</span>
+    <h2 id="jr-s1">Más nitidez, sin inventar las caras.</h2>
+    <p class="entrada">El objetivo es llevar el comienzo del debate González–Aznar de 1993 (95 s, 768×576, 25 fotogramas por segundo) a 3840×2160 a 50 fotogramas por segundo con el método de caras de las restauraciones anteriores, corrigiendo además dos defectos de una primera versión hecha sobre una copia peor: el color y el desequilibrio entre las caras y el resto de la imagen.</p>
+    <p>Las cifras de nitidez y color salen de 47 fotogramas, uno cada 2 s (de 1 s a 93 s), no de los 4752 del vídeo. No existe una imagen de referencia «real» con la que medir la fidelidad, y la restauración de caras reconstruye textura con un modelo generativo: parte del detalle es verosímil, no recuperado. Las estadísticas de tamaño de cara usan un detector de Haar, distinto del de la ejecución real. La sección 10 recoge las limitaciones.</p>
+  </div>
+</section>
+
+<section class="sec gris" aria-labelledby="jr-s2">
+  <div class="in">
+    <span class="num">2 · Material de partida</span>
+    <h2 id="jr-s2">Una copia limpia, pero pequeña.</h2>
+    <ul class="lista">
+      <li><strong>Formato:</strong> 768×576 (4:3), 25 fotogramas por segundo progresivos y 95,04 s, en H.264 a 5,5 Mb/s, con audio AAC a 48 kHz y −26,0 LUFS. El vídeo es progresivo, así que no se pueden recuperar 50 fps reales.</li>
+      <li><strong>Procedencia:</strong> es una copia mejor de la misma emisión que se usó en una primera versión (360×288). Entre las dos copias, el contenido es prácticamente el mismo: PSNR de 43,6 dB y un 6 % más de laplaciano en la nueva.</li>
+      <li><strong>Calidad de la señal:</strong> el ruido es bajo (σ ≈ 1,8), por lo que no hace falta limpieza previa.</li>
+      <li><strong>Caras:</strong> miden entre 112 y 177 px de ancho (detector de Haar frontal, un fotograma por segundo). Se detectaron en 91 de los 95 s; en 4 s no hay ninguna. Todas quedan por encima del umbral de restauración plena.</li>
+      <li><strong>Cortes:</strong> se midieron 16 cambios de plano en el original; el detector de RIFE marcó 12 de ellos como corte seco.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="jr-versiones" aria-labelledby="jr-s4">
+  <div class="ancho">
+    <span class="num">3 · Estudio previo</span>
+    <h2 id="jr-s4">Qué se probó antes de decidir el método.</h2>
+    <p class="entrada" style="max-width:780px">Se hizo una prueba sobre 150 fotogramas (tres tramos de 2 s, hacia los 2, 65 y 73 s) con varias variantes de escalado y de limpieza previa.</p>
+    <div class="tabla">
+      <table>
+        <caption>Tabla 1. Variantes probadas sobre la muestra de 150 fotogramas y decisión tomada.</caption>
+        <thead><tr><th scope="col">Variante</th><th scope="col">Resultado</th><th scope="col">Decisión</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Limpieza previa (hqdn3d, antibloques)</th><td>Sin diferencia apreciable: la fuente ya es limpia</td><td>No se aplica</td></tr>
+          <tr><th scope="row">Escalado Lanczos</th><td>Blando; sirve de referencia</td><td>Descartado</td></tr>
+          <tr><th scope="row">Real-ESRGAN x4plus</th><td>Inventa contornos y deforma las caras; como fondo, desalinea detalles</td><td>Rechazado</td></tr>
+          <tr><th scope="row">Real-ESRGAN general (ruido 0,5)</th><td>La más nítida de las variantes generales</td><td>Elegido para el cuerpo y el fondo</td></tr>
+          <tr class="final"><th scope="row">Modo caras (general + CodeFormer)</th><td>La cara duplica la nitidez (laplaciano 62–64 frente a 31)</td><td>Elegido</td></tr>
+          <tr><th scope="row">Peso w de CodeFormer: 0,6, 0,85 y 1,0</th><td>Casi no se distinguen</td><td>1,0, por fidelidad</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:24px;max-width:780px">Como todas las caras miden más de 112 px, la rampa de restauración (40-90 px en los informes anteriores) no interviene: todas reciben restauración plena. Ya no hace falta adaptarla, como se hizo en la primera versión.</p>
+  </div>
+</section>
+
+<section class="sec gris" aria-labelledby="jr-s5b">
+  <div class="ancho">
+    <span class="num">4 · Equilibrio entre cara y resto</span>
+    <h2 id="jr-s5b">Que la cara no parezca de otra imagen.</h2>
+    <p class="entrada" style="max-width:780px">Con la restauración de caras al 100 %, las caras salían muy nítidas y el traje, el pelo y el fondo, que ya son blandos en el original por la óptica, parecían de otra imagen. Un realce de contornos limitado a bordes apenas se notaba.</p>
+    <p style="max-width:780px">La solución fue bajar el peso con que se mezcla la cara restaurada con la imagen escalada. Se probó con 6 s de muestra al 100 %, 70 % y 50 %, y a simple vista el 70 % es el mejor equilibrio: con el 50 % la cara se queda blanda.</p>
+    <div class="tabla">
+      <table>
+        <caption>Tabla 2. Mezcla de la cara restaurada, valorada a simple vista sobre una muestra de 6 s. La del 70 % es la final.</caption>
+        <thead><tr><th scope="col">Mezcla de cara</th><th scope="col">Aspecto</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">100 %</th><td>Cara muy nítida y gran salto con el traje y el fondo</td></tr>
+          <tr class="final"><th scope="row">70 %</th><td>Cara nítida y salto asumible</td></tr>
+          <tr><th scope="row">50 %</th><td>Cara blanda</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:24px;max-width:780px">Hay un coste medido: el cambio medio entre fotogramas dentro de la cara pasa de 4,17 en el original a 6,18 en el modo caras (un 50 % más), un ligero temblor del que el fondo está libre (1,6). Los filtros temporales lo reducen solo a costa de nitidez (laplaciano de cara de 75 a 61, 58 o 33), así que no se aplicaron. Las manos en movimiento siguen borrosas.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="jr-s5c">
+  <div class="ancho">
+    <span class="num">5 · Color y audio</span>
+    <h2 id="jr-s5c">Dos correcciones sobre la primera versión.</h2>
+    <p class="entrada" style="max-width:780px">La cadena de color anterior leía datos BT.601 como si fueran BT.709 y después corregía con contraste (+4 %), saturación (+8 %) y balance de color. La nueva convierte correctamente de BT.601 a BT.709 y no aplica ningún etalonaje.</p>
+    <div class="tabla">
+      <table>
+        <caption>Tabla 3. Diferencia de color ΔE (Lab) con el original decodificado como BT.601, medida en un fotograma (el 125). Cuanto menor, más fiel. La conversión correcta sin etalonaje es la final.</caption>
+        <thead><tr><th scope="col">Cadena</th><th scope="col">Total</th><th scope="col">Piel</th><th scope="col">Fondo</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Anterior (lectura errónea + contraste y saturación)</th><td class="n">4,37</td><td class="n">9,52</td><td class="n">2,65</td></tr>
+          <tr class="final"><th scope="row">601 → 709 correcta, sin etalonaje</th><td class="n">1,85</td><td class="n">5,45</td><td class="n">1,13</td></tr>
+          <tr><th scope="row">Correcta + contraste 1,03 y saturación 1,05</th><td class="n">3,01</td><td class="n">6,02</td><td class="n">1,82</td></tr>
+          <tr><th scope="row">Correcta + contraste 1,04 y saturación 1,08</th><td class="n">3,47</td><td class="n">6,61</td><td class="n">2,28</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:24px;max-width:780px">En el audio, la cadena anterior normalizaba de una sola pasada a −14 LUFS, alcanzaba −15,2 y comprimía la dinámica. La final aplica un filtro de paso alto a 70 Hz, una atenuación de 6 dB en la banda de 100 Hz (el zumbido pasa de +3,2 a −1,3 dB), reducción de ruido con afftdn, un realce de 1,5 dB a 3 kHz y un compresor suave (relación 1,8), seguidos de una normalización lineal en dos pasadas a −16 LUFS. El resultado mide −16,3 LUFS, un rango de 6,5 LU y un pico real de −1,3 dBFS, con un fundido de salida de 1,5 s.</p>
+  </div>
+</section>
+
+<section class="sec gris" id="jr-pipeline" aria-labelledby="jr-s6b">
+  <div class="ancho">
+    <span class="num">6 · Arquitectura</span>
+    <h2 id="jr-s6b">El pipeline, de principio a fin.</h2>
+    <p class="entrada" style="max-width:780px">Es el método de los informes anteriores, sin limpieza previa, con restauración plena de todas las caras al 70 % de mezcla, y con la conversión de color y el audio corregidos.</p>
+    <figure class="img">
+      <svg viewBox="0 0 760 170" role="img" aria-label="Pipeline en seis pasos: Real-ESRGAN, CodeFormer con mezcla al 70 por ciento, RIFE, conversión de color, HEVC con audio" style="width:100%;height:auto;display:block"><g font-family="Inter Tight,system-ui,sans-serif"><rect x="4" y="40" width="112" height="96" rx="12" fill="#f5f5f7" stroke="#d2d2d7"/><text x="60" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#6e6e73">1</text><text x="60" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">Real-ESRGAN</text><text x="60" y="98" text-anchor="middle" font-size="12" fill="#6e6e73">×3,75 · modelo general</text><text x="60" y="116" text-anchor="middle" font-size="12" fill="#6e6e73">ruido 0,5</text><rect x="130" y="40" width="112" height="96" rx="12" fill="#f5f5f7" stroke="#d2d2d7"/><text x="186" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#6e6e73">2</text><text x="186" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">CodeFormer</text><text x="186" y="98" text-anchor="middle" font-size="12" fill="#6e6e73">RetinaFace · w 1,0</text><text x="186" y="116" text-anchor="middle" font-size="12" fill="#6e6e73">mezcla de cara 70 %</text><rect x="256" y="40" width="112" height="96" rx="12" fill="#f5f5f7" stroke="#d2d2d7"/><text x="312" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#6e6e73">3</text><text x="312" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">RIFE 4.9</text><text x="312" y="98" text-anchor="middle" font-size="12" fill="#6e6e73">25 → 50 fps</text><text x="312" y="116" text-anchor="middle" font-size="12" fill="#6e6e73">cortes: repetir</text><rect x="382" y="40" width="112" height="96" rx="12" fill="#f5f5f7" stroke="#d2d2d7"/><text x="438" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#6e6e73">4</text><text x="438" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">Color</text><text x="438" y="98" text-anchor="middle" font-size="12" fill="#6e6e73">601 → 709</text><text x="438" y="116" text-anchor="middle" font-size="12" fill="#6e6e73">sin etalonaje</text><rect x="508" y="40" width="112" height="96" rx="12" fill="#f5f5f7" stroke="#d2d2d7"/><text x="564" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#6e6e73">5</text><text x="564" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">Audio</text><text x="564" y="98" text-anchor="middle" font-size="12" fill="#6e6e73">cadena A6</text><text x="564" y="116" text-anchor="middle" font-size="12" fill="#6e6e73">−16 LUFS</text><rect x="634" y="40" width="112" height="96" rx="12" fill="#f5f5f7" stroke="#d2d2d7"/><text x="690" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#6e6e73">6</text><text x="690" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">HEVC 4K</text><text x="690" y="98" text-anchor="middle" font-size="12" fill="#6e6e73">3840×2160 · 80 Mb/s</text><text x="690" y="116" text-anchor="middle" font-size="12" fill="#6e6e73">BT.709</text><g stroke="#0071e3" stroke-width="2" fill="none"><path d="M118 88h10"/><path d="M244 88h10"/><path d="M370 88h10"/><path d="M496 88h10"/><path d="M622 88h10"/></g></g></svg>
+      <figcaption><strong>Figura 1.</strong> Pipeline de la restauración, en el orden en que se ejecuta.</figcaption>
+    </figure>
+    <ol class="pipe" aria-label="Etapas del pipeline, en orden">
+      <li><b>Real-ESRGAN ×3,75</b><span>Modelo general · mezcla de ruido 0,5 · imagen de 2880×2160</span></li>
+      <li><b>RetinaFace y CodeFormer</b><span>w = 1,0 · mezcla de cara al 70 % · restauración plena (caras de 112 a 177 px)</span></li>
+      <li><b>RIFE 4.9</b><span>25 → 50 fps · los cortes secos repiten el fotograma</span></li>
+      <li><b>Color</b><span>BT.601 → BT.709 con conversión correcta · sin etalonaje</span></li>
+      <li><b>Audio</b><span>Cadena A6 · normalización lineal en dos pasadas a −16 LUFS</span></li>
+      <li><b>Salida</b><span>HEVC a 80 Mb/s · 3840×2160 con el 4:3 centrado (2880×2160 de imagen)</span></li>
+    </ol>
+    <p style="margin-top:20px;max-width:780px">El escalado ×3,75 se hace fotograma a fotograma con Real-ESRGAN (<code>realesr-general-x4v3</code>); RetinaFace localiza las caras y CodeFormer las restaura. Con 2376 fotogramas de entrada se obtienen 4752 a 50 fps. La restauración tardó 52,3 min (0,76 fotogramas por segundo) y la interpolación 22,4 min (1,77 fotogramas por segundo).</p>
+    <details><summary>Órdenes del proceso (ffmpeg y scripts)</summary><pre tabindex="0" aria-label="Órdenes del proceso"><code># 1 y 2. escalado y restauración de caras (mezcla de cara al 70 %)
+export JR_MEZCLA_CARA=0.7
+python remaster4k.py "debate nuevo 10 diciembre aznar.mp4" --modo caras --w 1.0 --cara-min 40 --cara-plena 90 \
+       --denoise 0.5 --aspecto 4:3 --recorte no --desentrelazar no
+# 3 y 4. RIFE a 50 fps con conversión de color correcta (acabado50_v2.py)
+#    lectura:  scale=in_color_matrix=bt601:in_range=tv,format=rgb24
+#    salida:   scale=out_color_matrix=bt709:out_range=tv,format=yuv420p  (HEVC 80 Mb/s, etiquetado bt709)
+# 5. audio (cadena A6), luego normalización lineal en dos pasadas (I=-16, TP=-1.5, LRA=11) y fundido de 1,5 s
+ffmpeg -i original.mp4 -af "highpass=f=70,equalizer=f=100:t=q:w=3:g=-6,afftdn=nr=12:nf=-50:tn=1,\
+       equalizer=f=3000:t=q:w=1:g=1.5,acompressor=threshold=-24dB:ratio=1.8:attack=20:release=250" ...</code></pre></details>
+  </div>
+</section>
+
+<section class="sec" id="jr-resultados" aria-labelledby="jr-s7">
+  <div class="ancho">
+    <span class="num">7 · Resultados</span>
+    <h2 id="jr-s7">Nitidez y color medidos en todo el vídeo.</h2>
+    <p class="entrada" style="max-width:780px">Se midieron 47 fotogramas, uno cada 2 s de 1 s a 93 s. El original se amplía de forma bicúbica a 2880×2160 y la restauración se recorta al mismo tamaño antes de medir; la nitidez es la varianza del laplaciano.</p>
+    <figure class="img">
+      <svg viewBox="0 0 760 300" role="img" aria-label="Nitidez del original ampliado y de la restauración a lo largo de los 95 segundos" style="width:100%;height:auto;display:block"><g font-family="Inter Tight,system-ui,sans-serif"><line x1="48" x2="744" y1="260" y2="260" stroke="#e5e5ea"/><text x="42" y="264" text-anchor="end" font-size="12" fill="#6e6e73">0</text><line x1="48" x2="744" y1="173" y2="173" stroke="#e5e5ea"/><text x="42" y="177" text-anchor="end" font-size="12" fill="#6e6e73">10</text><line x1="48" x2="744" y1="86" y2="86" stroke="#e5e5ea"/><text x="42" y="90" text-anchor="end" font-size="12" fill="#6e6e73">20</text><text x="48" y="284" text-anchor="middle" font-size="12" fill="#6e6e73">0 s</text><text x="267.7894736842105" y="284" text-anchor="middle" font-size="12" fill="#6e6e73">30 s</text><text x="487.57894736842104" y="284" text-anchor="middle" font-size="12" fill="#6e6e73">60 s</text><text x="707.3684210526316" y="284" text-anchor="middle" font-size="12" fill="#6e6e73">90 s</text><polyline fill="none" stroke="#a1a1a6" stroke-width="2" points="55,235 70,234 85,235 99,236 114,236 129,236 143,234 158,236 173,234 187,233 202,234 217,237 231,236 246,236 260,237 275,235 290,237 304,237 319,235 334,236 348,234 363,237 378,236 392,237 407,236 422,236 436,237 451,235 466,234 480,234 495,233 510,235 524,238 539,235 554,237 568,236 583,235 597,235 612,234 627,238 641,235 656,235 671,236 685,236 700,234 715,234 729,233"/><polyline fill="none" stroke="#0071e3" stroke-width="2" points="55,89 70,97 85,87 99,64 114,56 129,70 143,83 158,109 173,79 187,90 202,88 217,72 231,76 246,44 260,48 275,44 290,77 304,52 319,47 334,80 348,76 363,79 378,75 392,48 407,46 422,59 436,65 451,61 466,69 480,63 495,71 510,69 524,66 539,85 554,117 568,103 583,106 597,62 612,72 627,129 641,121 656,74 671,116 685,81 700,98 715,105 729,91"/><text x="650" y="228" font-size="13" fill="#6e6e73">Original ampliado</text><text x="640" y="30" font-size="13" font-weight="600" fill="#0071e3">Restauración 4K</text></g></svg>
+      <figcaption><strong>Figura 2.</strong> Nitidez (varianza del laplaciano) del original ampliado y de la restauración final, un fotograma cada 2 s.</figcaption>
+    </figure>
+    <div class="tabla">
+      <table>
+        <caption>Tabla 4. Medidas sobre 47 fotogramas (1-93 s).</caption>
+        <thead><tr><th scope="col">Medida</th><th scope="col">Original ampliado</th><th scope="col">Restauración final</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nitidez, laplaciano (media)</th><td class="n">2,82</td><td class="n">20,9</td></tr>
+          <tr><th scope="row">Nitidez, laplaciano (mediana)</th><td class="n">2,81</td><td class="n">21,2</td></tr>
+          <tr><th scope="row">Nitidez, valor mínimo y máximo</th><td class="n">—</td><td class="n">15,0 y 24,8</td></tr>
+          <tr><th scope="row">Relación con el original (media de medias)</th><td class="n">—</td><td class="n">×7,4</td></tr>
+          <tr><th scope="row">Relación fotograma a fotograma (mínimo, mediana y máximo)</th><td class="n">—</td><td class="n">×5,6 · ×7,4 · ×9,1</td></tr>
+          <tr><th scope="row">Diferencia de color ΔE con el original (media y máximo)</th><td class="n">—</td><td class="n">1,64 · 1,77</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:24px;max-width:780px">La mejora más baja (×5,6) está a los 81 s y la más alta (×9,1) a los 35 s. Estas cifras no son comparables con las de los informes anteriores, porque cambian el material de partida y el tamaño de ampliación. Además, el laplaciano también sube con el ruido y con el detalle inventado.</p>
+    <p style="max-width:780px">El vídeo final mide 3840×2160 a 50 fps, dura 95,04 s y ocupa 948 MB.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="jr-s8">
+  <div class="ancho">
+    <span class="num">8 · Comparación con otras remasterizaciones</span>
+    <h2 id="jr-s8">El mismo método, otros umbrales.</h2>
+    <p class="entrada" style="max-width:780px">Los umbrales dependen del tamaño de las caras de cada material, y también cambia lo que se hace antes y después.</p>
+    <div class="tabla">
+      <table>
+        <caption>Tabla 4. Resumen de las remasterizaciones con el mismo método. Los datos de cada fila proceden de sus informes y scripts.</caption>
+        <thead><tr><th scope="col">Trabajo</th><th scope="col">Entrada</th><th scope="col">Restauración de caras</th><th scope="col">Suavizado temporal</th><th scope="col">Salida</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Antena 3 Noticias 1992</th><td>640×480, 25 fps, color</td><td>Rampa 40-90 px, peso 0,85</td><td>No</td><td>4K a 50 fps (RIFE)</td></tr>
+          <tr><th scope="row">Raphael, Eurovisión 1966</th><td>1920×1080 en blanco y negro, colorizado y reducido a 960×540</td><td>Rampa 120-180 px, peso 0,85</td><td>Sí: 3 fotogramas y enfoque suave</td><td>4K</td></tr>
+          <tr><th scope="row">Karina, Eurovisión 1971</th><td>1440×1080, 50 fps; se reduce a 720×540 y 25 fps</td><td>Rampa 40-90 px, peso 0,85</td><td>No; enfoque de luminancia</td><td>4K a 50 fps (RIFE)</td></tr>
+          <tr class="final"><th scope="row">Debate González–Aznar, 1993</th><td>768×576, 25 fps, color, 4:3</td><td>Restauración plena de todas las caras (112-177 px), peso 1,0 y mezcla del 70 %</td><td>No</td><td>4K a 50 fps (RIFE), color 601→709 sin etalonaje</td></tr>
+          <tr><th scope="row">Cabeceras (Canal 9 y otras)</th><td>Gráficos de definición estándar</td><td>No aplica (sin caras)</td><td>—</td><td>4K a 50 fps (RIFE)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Qué cambia respecto a los informes anteriores</h3>
+    <p style="max-width:780px">Aquí todas las caras son grandes para este método (112-177 px), por lo que no hay rampa que ajustar: el trabajo estuvo en equilibrar la cara con el resto de la imagen (mezcla del 70 %) y en la fidelidad de color y audio.</p>
+  </div>
+</section>
+
+<section class="sec gris" aria-labelledby="jr-s9">
+  <div class="in">
+    <span class="num">9 · Cronología</span>
+    <h2 id="jr-s9">Cómo se llegó a la versión final.</h2>
+    <p>La primera versión, hecha sobre una copia de 360×288, salió con las caras temblando y el resto muy borroso. Se consiguió una copia mejor (768×576) y se estudió el método sobre 150 fotogramas. La segunda versión con las caras al 100 % mantenía un salto de nitidez demasiado grande entre cara y fondo; se bajó la mezcla al 70 %. Al comparar el color se descubrió que la cadena anterior leía BT.601 como BT.709, y se sustituyó por una conversión correcta. Por último se rehízo el audio con una nueva cadena. Una ejecución intermedia con el 70 % se descartó porque la primera prueba reutilizó por error el resultado del 100 %; se rehízo en una carpeta aparte.</p>
+  </div>
+</section>
+
+<section class="sec" id="jr-limites" aria-labelledby="jr-s10">
+  <div class="in">
+    <span class="num">10 · Limitaciones</span>
+    <h2 id="jr-s10">Lo que este informe no demuestra.</h2>
+    <ul class="lista">
+      <li>Las medidas salen de 47 fotogramas muestreados cada 2 s, no de los 4752.</li>
+      <li>El laplaciano también sube con el ruido, los halos y el detalle inventado. No distingue detalle real de detalle verosímil.</li>
+      <li>No hay imagen de referencia y no se ha medido la similitud de identidad con el original.</li>
+      <li>El traje, el pelo y el fondo son blandos en la propia fuente y siguen siéndolo; la mezcla al 70 % reduce el salto con la cara, pero no lo elimina. Las manos en movimiento quedan borrosas.</li>
+      <li>El cambio entre fotogramas dentro de la cara es un 50 % mayor que en el original (6,18 frente a 4,17), un ligero temblor. Se juzgó aceptable a simple vista, y los filtros temporales probados lo reducían a costa de nitidez.</li>
+      <li>El estudio de tamaño de las caras usa un detector de Haar, distinto de RetinaFace (el de la ejecución real); en 4 s del vídeo no se detectó ninguna cara.</li>
+      <li>El detector de RIFE marcó 12 cortes secos frente a los 16 cambios de plano medidos en el original; en el resto, RIFE interpola sobre la mezcla y puede deformar un instante las dos imágenes superpuestas. No se midió.</li>
+      <li>El 50 fps es interpolado, no real: la entrada era progresiva a 25 fps.</li>
+      <li>La elección de la mezcla del 70 % es una valoración visual sobre una muestra de 6 s.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec gris" id="jr-derechos" aria-labelledby="jr-s11">
+  <div class="in">
+    <span class="num">11 · Autoría y derechos</span>
+    <h2 id="jr-s11">De quién es cada cosa.</h2>
+    <p>El proceso es de Javier Ortiz Zamora. Las imágenes del debate pertenecen a sus titulares de derechos y se muestran con fines docentes y de investigación. Este informe describe el tratamiento técnico y no implica cesión ni licencia de ese material. Los modelos de IA y el software utilizados tienen sus propias licencias, indicadas en la bibliografía.</p>
+  </div>
+</section>
+
+<section class="sec" id="jr-bibliografia" aria-labelledby="jr-s12">
+  <div class="in">
+    <span class="num">12 · Bibliografía</span>
+    <h2 id="jr-s12">Referencias.</h2>
+    <ol class="lista refs" style="list-style:decimal;padding-left:2em">
+      <li>Blau, Y. y Michaeli, T. (2018). The perception–distortion tradeoff. <i>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i>, 6228–6237. <a href="https://doi.org/10.1109/CVPR.2018.00652">https://doi.org/10.1109/CVPR.2018.00652</a></li>
+      <li>Bradski, G. (2000). The OpenCV Library. <i>Dr. Dobb&#8217;s Journal of Software Tools</i>.</li>
+      <li>Deng, J., Guo, J., Ververas, E., Kotsia, I. y Zafeiriou, S. (2020). RetinaFace: Single-shot multi-level face localisation in the wild. <i>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i>, 5203–5212.</li>
+      <li>FFmpeg Developers. Documentación de FFmpeg: filtros scale, format, highpass, equalizer, afftdn, acompressor, loudnorm y afade.</li>
+      <li>Huang, Z., Zhang, T., Heng, W., Shi, B. y Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation. <i>Computer Vision – ECCV 2022</i>, 624–642. Springer. <a href="https://doi.org/10.1007/978-3-031-19781-9_36">https://doi.org/10.1007/978-3-031-19781-9_36</a></li>
+      <li>International Telecommunication Union (2015). <i>Recommendation ITU-R BT.709-6: Parameter values for the HDTV standards for production and international programme exchange</i>.</li>
+      <li>International Telecommunication Union (2015). <i>Recommendation ITU-R BS.1770-4: Algorithms to measure audio programme loudness and true-peak audio level</i>.</li>
+      <li>Ortiz Zamora, J. (2026). Size-aware face restoration for 4K remastering of archival television: a reproducible case study on a 1992 Spanish newscast. Manuscrito, Universidad de Alicante.</li>
+      <li>Pech-Pacheco, J. L., Cristóbal, G., Chamorro-Martínez, J. y Fernández-Valdivia, J. (2000). Diatom autofocusing in brightfield microscopy: a comparative study. <i>15th International Conference on Pattern Recognition (ICPR)</i>. <a href="https://doi.org/10.1109/ICPR.2000.903548">https://doi.org/10.1109/ICPR.2000.903548</a></li>
+      <li>Porter, T. y Duff, T. (1984). Compositing digital images. <i>Computer Graphics (SIGGRAPH &#8217;84)</i>, 18(3), 253–259. <a href="https://doi.org/10.1145/964965.808606">https://doi.org/10.1145/964965.808606</a></li>
+      <li>Viola, P. y Jones, M. J. (2004). Robust real-time face detection. <i>International Journal of Computer Vision</i>, 57(2), 137–154.</li>
+      <li>Wang, X., Xie, L., Dong, C. y Shan, Y. (2021). Real-ESRGAN: Training real-world blind super-resolution with pure synthetic data. <i>IEEE/CVF International Conference on Computer Vision Workshops</i>, 1905–1914.</li>
+      <li>Zhou, S., Chan, K. C. K., Li, C. y Loy, C. C. (2022). Towards robust blind face restoration with codebook lookup transformer. <i>Advances in Neural Information Processing Systems</i>, 35, 30599–30611.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+
+<div style="max-width:1024px;margin:48px auto;padding:0 22px;"><h2 style="font-size:22px;margin:0 0 14px;">Otras restauraciones</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));grid-auto-rows:1fr;"><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-raphael-eurovision-1966/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(0,100%,94%);border:1px solid hsl(0,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Raphael en Eurovisión 1966, en color y 4K</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-karina-eurovision-1971/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(24,100%,94%);border:1px solid hsl(24,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Karina en Eurovisión 1971, en 4K y 50 fps</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-intro-antena-3-1989/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(48,100%,94%);border:1px solid hsl(48,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Intro de Antena 3 (1989) en 4K</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-sabado-cine-1989/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(84,100%,94%);border:1px solid hsl(84,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Cabecera de Sábado Cine (TVE, 1989) en 4K</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-sesion-de-noche-1991/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(135,100%,94%);border:1px solid hsl(135,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Cabecera de Sesión de noche (TVE, 1991) en 4K</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-antena-3-noticias-1992/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(168,100%,94%);border:1px solid hsl(168,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Antena 3 Noticias (1992) en 4K</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-canal-9/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(225,100%,94%);border:1px solid hsl(225,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Cabecera de Canal 9 en 4K</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-cabeceras-informativos/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(262,100%,94%);border:1px solid hsl(262,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Cabeceras de informativos: Antena 3, TVE y Telecinco</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(305,100%,94%);border:1px solid hsl(305,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Todas las restauraciones con IA</a></li></ul></div>
+<div id="jr-pdf" style="max-width:980px;margin:0 auto;padding:8px 22px 64px;"><a href="https://javierortizzamora.es/wp-content/uploads/2026/12/Informe_tecnico_Restauracion_debate_Gonzalez-Aznar_1993.pdf" style="display:inline-block;padding:14px 22px;border-radius:980px;background:#0071e3;color:#fff;text-decoration:none;font-weight:600;font-size:17px;" download>Descargar el informe técnico «Restauración debate González-Aznar» (PDF)</a><span style="display:block;font-size:14px;color:#6e6e73;margin-top:8px;">8 páginas, 0,6 MB.</span></div>
+<footer class="pie">
+  <p>© Javier Ortiz Zamora · Universidad de Alicante · Contacto: <a href="mailto:javier.ortiz@ua.es">javier.ortiz@ua.es</a></p>
+  <p>Material original: debate González–Aznar de 1993. © sus titulares. Uso exclusivo en docencia e investigación universitaria. La restauración de caras reconstruye textura con un modelo generativo.</p>
+  <p><a href="https://javierortizzamora.es/">javierortizzamora.es</a> · <a href="https://javierortizzamora.es/restauracion-ia/">← Volver a todas las restauraciones con IA</a></p>
+</footer>
+</div>
+<script>
+(function(){
+  if(window.__jrInit) return; window.__jrInit=1; var o=document.getElementById('jr-vo'), r=document.getElementById('jr-vr'); if(!o||!r) return;
+  var play=document.getElementById('jr-play'), seek=document.getElementById('jr-seek'), tm=document.getElementById('jr-time'), mu=document.getElementById('jr-mute');
+  var dragging=false, soundOn='r';
+  function fmt(s){s=Math.max(0,s||0);var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+(x<10?'0':'')+x;}
+  function dur(){return r.duration||95;}
+  function setT(t){try{r.currentTime=t;o.currentTime=t;}catch(e){}}
+  function ui(){ if(!dragging) seek.value=Math.round(1000*(r.currentTime/dur())); tm.textContent=fmt(r.currentTime)+' / '+fmt(dur()); }
+  function pl(v){var p=v.play(); if(p){p.catch(function(){});}}
+  function setSound(){ o.muted=(soundOn!=='o'); r.muted=(soundOn!=='r'); mu.textContent='Sonido: '+(soundOn==='r'?'restaurado':'original'); mu.setAttribute('aria-pressed',soundOn==='o'?'true':'false'); }
+  setSound();
+  play.addEventListener('click',function(){
+    if(r.paused){ if(r.ended){setT(0);} o.currentTime=r.currentTime; pl(r); pl(o); play.textContent='❚❚ Pausa'; play.setAttribute('aria-label','Pausar los dos vídeos'); }
+    else { r.pause(); o.pause(); play.textContent='▶ Reproducir'; play.setAttribute('aria-label','Reproducir los dos vídeos'); }
+  });
+  [o,r].forEach(function(v){ v.addEventListener('click',function(){play.click();}); });
+  r.addEventListener('timeupdate',function(){ ui(); if(r.paused){return;} if(Math.abs(o.currentTime-r.currentTime)>0.12){ try{o.currentTime=r.currentTime;}catch(e){} } });
+  r.addEventListener('ended',function(){ o.pause(); play.textContent='▶ Reproducir'; });
+  r.addEventListener('waiting',function(){ o.pause(); });
+  r.addEventListener('playing',function(){ if(!r.paused) pl(o); });
+  o.addEventListener('waiting',function(){ if(r.paused){return;} r.pause(); var f=function(){o.removeEventListener('playing',f); pl(r);}; o.addEventListener('playing',f); });
+  seek.addEventListener('input',function(){ dragging=true; var t=dur()*seek.value/1000; setT(t); tm.textContent=fmt(t)+' / '+fmt(dur()); });
+  seek.addEventListener('change',function(){ dragging=false; });
+  mu.addEventListener('click',function(){ soundOn=(soundOn==='r'?'o':'r'); setSound(); });
+  r.addEventListener('loadedmetadata',ui);
+})();
+</script>
+
+
+
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://javierortizzamora.es/debate-1993-aznar-gonzalez/#article",
+   "headline": "Debate González–Aznar de 1993: restauración de caras y 4K a 50 fps con IA",
+   "description": "Informe técnico de Javier Ortiz Zamora: el debate González–Aznar de 1993 restaurado con IA a 4K y 50 fps, con comparación antes y después, método, medidas y bibliografía.",
+   "image": "https://javierortizzamora.es/wp-content/uploads/2026/12/debate1993n-card_final.jpg",
+   "datePublished": "2026-12-10T03:00:00+01:00",
+   "inLanguage": "es-ES",
+   "author": {
+    "@id": "https://javierortizzamora.es/#person"
+   },
+   "publisher": {
+    "@id": "https://javierortizzamora.es/#person"
+   },
+   "mainEntityOfPage": "https://javierortizzamora.es/debate-1993-aznar-gonzalez/",
+   "keywords": "debate González Aznar 1993, restauración de vídeo con IA, 4K, 50 fps, restauración de caras, Real-ESRGAN, CodeFormer, Javier Ortiz Zamora",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://javierortizzamora.es/restauracion-ia/#webpage",
+    "url": "https://javierortizzamora.es/restauracion-ia/",
+    "name": "Restauración IA de televisión en 4K"
+   },
+   "video": {
+    "@id": "https://javierortizzamora.es/debate-1993-aznar-gonzalez/#video-1"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://javierortizzamora.es/debate-1993-aznar-gonzalez/#video-1",
+   "name": "Debate González–Aznar de 1993, restaurado a 4K y 50 fps",
+   "description": "Fragmento de 95 s del debate González–Aznar de 1993 restaurado con inteligencia artificial por Javier Ortiz Zamora (Universidad de Alicante), junto al original.",
+   "thumbnailUrl": "https://javierortizzamora.es/wp-content/uploads/2026/12/debate1993n-card_final.jpg",
+   "contentUrl": "https://javierortizzamora.es/wp-content/uploads/2026/12/debate1993n-video_restaurado.mp4",
+   "uploadDate": "2026-12-10T03:00:00+01:00",
+   "duration": "PT1M35S",
+   "inLanguage": "es-ES",
+   "creator": {
+    "@id": "https://javierortizzamora.es/#person"
+   }
+  }
+ ]
+}
+</script>
+
+<p style="text-align:center;font:14px sans-serif;margin:24px">Versión publicada y actualizada: <a href="https://javierortizzamora.es/debate-1993-aznar-gonzalez/">javierortizzamora.es/debate-1993-aznar-gonzalez</a> · <a href="https://javierortizzamora.es/restauracion-ia/">Todas las restauraciones con IA</a></p>
+</body></html>
