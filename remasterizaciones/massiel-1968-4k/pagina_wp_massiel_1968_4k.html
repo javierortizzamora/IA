@@ -171,7 +171,6 @@
         <li><a href="#jr-pipeline">Pipeline</a></li>
         <li><a href="#jr-versiones">Por qué este pipeline</a></li>
         <li><a href="#jr-resultados">Resultados</a></li>
-        <li><a href="#jr-limites">Limitaciones</a></li>
         <li><a href="#jr-bibliografia">Bibliografía</a></li>
         <li class="li-cta"><a class="cta" href="#jr-ver">Ver la restauración</a></li>
       </ul>
@@ -195,7 +194,7 @@
     <button type="button" class="jr-play" aria-label="Reproducir los dos vídeos">▶ Reproducir</button>
     <input type="range" class="jr-seek" min="0" max="1000" value="0" aria-label="Posición en los dos vídeos">
     <output class="jr-time">0:00 / 0:12</output>
-    <button type="button" class="jr-mute sec2" aria-pressed="false">Sonido: restaurado</button>
+    <button type="button" class="jr-mute sec2" aria-pressed="false">Sonido: activado</button>
   </div>
   <p class="ayuda" style="text-align:center;margin-top:10px">Los dos vídeos se mueven a la vez. Izquierda, el original ampliado (1440p, 50 fps); derecha, la restauración (4K y 50 fps, aquí a 1280×960). Clip 1 · primeros planos (de 1:36 a 1:48 del vídeo completo).</p>
 </div></div>
@@ -203,7 +202,7 @@
 
 <section class="cifras" aria-label="El trabajo en cifras">
   <ul><li><b>×6,3</b><span>nitidez mediana frente al original (laplaciano, 46 fotogramas; mejoran todos)</span></li><li><b>9.343</b><span>caras restauradas, de las 20.897 detectadas (45 %)</span></li><li><b>9310</b><span>fotogramas a 50 fps (186,2 s), con el sonido original</span></li><li><b>4K · 5 h</b><span>3840×2160, HEVC; 304 min de cálculo (98 por minuto de vídeo)</span></li></ul>
-  <p class="aviso"><strong>Alcance de las medidas.</strong> Las cifras de nitidez salen de 46 fotogramas, uno cada 4 s (de 2 s a 182 s), no de los 9310 del vídeo. No existe una imagen de referencia «real» con la que medir la fidelidad, y la restauración de caras reconstruye textura con un modelo generativo: parte del detalle es verosímil, no recuperado. La comparación entre entrada completa y entrada reducida (apartado 4.1) sale de un solo fragmento de 3 s. El apartado 9 recoge las limitaciones. Todos los tiempos citados (fotogramas, clips, gráficas) se refieren al vídeo completo procesado, de 186,2 s; en las versiones recortadas de 182,7 s, que empiezan 3,5 s después, hay que restarles 3,5 s.</p>
+  <p class="aviso"><strong>Alcance de las medidas.</strong> Las cifras de nitidez salen de 46 fotogramas, uno cada 4 s (de 2 s a 182 s), no de los 9310 del vídeo. No existe una imagen de referencia «real» con la que medir la fidelidad, y la restauración de caras reconstruye textura con un modelo generativo: parte del detalle es verosímil, no recuperado. La comparación entre entrada completa y entrada reducida (apartado 4.1) sale de un solo fragmento de 3 s. Todos los tiempos citados (fotogramas, clips, gráficas) se refieren al vídeo completo procesado, de 186,2 s; en las versiones recortadas de 182,7 s, que empiezan 3,5 s después, hay que restarles 3,5 s.</p>
 </section>
 
 <section class="sec" aria-labelledby="jr-s1">
@@ -231,7 +230,7 @@
     <button type="button" class="jr-play" aria-label="Reproducir los dos vídeos">▶ Reproducir</button>
     <input type="range" class="jr-seek" min="0" max="1000" value="0" aria-label="Posición en los dos vídeos">
     <output class="jr-time">0:00 / 0:12</output>
-    <button type="button" class="jr-mute sec2" aria-pressed="false">Sonido: restaurado</button>
+    <button type="button" class="jr-mute sec2" aria-pressed="false">Sonido: activado</button>
   </div>
   <p class="ayuda" style="text-align:center;margin-top:10px">Clip 2 · plano entero y brazos abiertos (de 2:44 a 2:56 del vídeo completo). Los dos vídeos se mueven a la vez; izquierda, el original ampliado; derecha, la restauración a 1280×960 y 50 fps. Son una muestra, no el vídeo completo.</p>
 </div>
@@ -298,11 +297,10 @@ JR_MEZCLA_CARA=0.7 python remaster4k.py Massiel_La_la_la_mitad_960x720.mp4 --mod
 </table></div>
 <p>En los 46 fotogramas medidos la nitidez sube; ninguno baja de ×4,0. La luminancia y la saturación medias casi no cambian (+1 % y −1 %), así que el brillo y el color del original se conservan en promedio. Parte del salto se debe a que el original es muy blando, y parte a que el laplaciano también sube con el ruido y con el detalle inventado.</p>
 <h3>5.1 Qué se ve</h3>
-<p>En los primeros planos (96, 108 y 156 s) se recuperan las pestañas, las cejas, la textura de la piel y el borde de los dientes. En los planos enteros (20 y 34 s) ganan definición el estampado del vestido y los radios del decorado, y en el plano de las coristas (56 s) el pelo y los adornos del cuello. Las figuras siguientes muestran recortes de 1 píxel a 1 píxel de la salida de 2880×2160.</p>
+<p>En los primeros planos (96, 108 y 156 s) se recuperan las pestañas, las cejas, la textura de la piel y el borde de los dientes. En los planos enteros (20 y 34 s) ganan definición el estampado del vestido y los radios del decorado. Las figuras siguientes muestran recortes de 1 píxel a 1 píxel de la salida de 2880×2160.</p>
 <figure class="img"><div class="rejilla" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-ojos96-antes.jpg" alt="Ojo, original, a los 96 s." loading="lazy"></div><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-ojos96-despues.jpg" alt="Ojo, restauración, a los 96 s." loading="lazy"></div></div><figcaption><b>Figura 6a.</b> Ojo a los 96 s. Izquierda: original ampliado. Derecha: restauración.</figcaption></figure>
 <figure class="img"><div class="rejilla" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-perfil108-antes.jpg" alt="Perfil, original, a los 108 s." loading="lazy"></div><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-perfil108-despues.jpg" alt="Perfil, restauración, a los 108 s." loading="lazy"></div></div><figcaption><b>Figura 6b.</b> Perfil a los 108 s. Izquierda: original ampliado. Derecha: restauración.</figcaption></figure>
 <figure class="img"><div class="rejilla" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-boca156-antes.jpg" alt="Boca y nariz, original, a los 156 s." loading="lazy"></div><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-boca156-despues.jpg" alt="Boca y nariz, restauración, a los 156 s." loading="lazy"></div></div><figcaption><b>Figura 6c.</b> Nariz y boca a los 156 s. Izquierda: original ampliado. Derecha: restauración.</figcaption></figure>
-<figure class="img"><div class="rejilla" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-coristas56-antes.jpg" alt="Coristas, original, a los 56 s." loading="lazy"></div><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-coristas56-despues.jpg" alt="Coristas, restauración, a los 56 s." loading="lazy"></div></div><figcaption><b>Figura 6d.</b> Las tres coristas a los 56 s. Izquierda: original ampliado. Derecha: restauración.</figcaption></figure>
   </div>
 </section>
 
@@ -341,27 +339,18 @@ JR_MEZCLA_CARA=0.7 python remaster4k.py Massiel_La_la_la_mitad_960x720.mp4 --mod
   </div>
 </section>
 
-<section class="sec" id="jr-limites" aria-labelledby="jr-s9">
+<section class="sec" id="jr-derechos" aria-labelledby="jr-s10">
   <div class="in">
-    <span class="num">9 · Limitaciones</span>
-    <h2 id="jr-s9">Lo que no está resuelto.</h2>
-    <ul class="lista"><li>Las medidas de nitidez salen de 46 fotogramas cada 4 s, no de los 9310. No se muestrearon los últimos 4 s.</li><li>El laplaciano también sube con el ruido, los halos y el detalle inventado, y no distingue detalle real de detalle verosímil. No hay imagen de referencia y no se ha medido la fidelidad de identidad de las caras.</li><li>Las caras pequeñas quedan tan blandas como en el original: el 55 % de las caras detectadas no recibió restauración. En el plano general (132 s) y en el de los brazos abiertos (170 s) la cantante sigue siendo una cara blanda; es lo previsto, porque el modelo no inventa rasgos donde no hay información (figura 7).</li><li>La comparación entre entrada completa y reducida se hizo en un solo fragmento de 3 s y se valoró a simple vista en un recorte; las métricas no la deciden (apartado 4.1).</li><li>El tope del 70 % en la mezcla es una decisión de criterio visual, sin medida que la respalde.</li><li>El 50 fps es el del archivo de origen; no se sabe si procede de un original de 50 campos o de un proceso previo, y aquí no se interpoló.</li><li>El audio no se restauró.</li><li>El color: el original va etiquetado como BT.709 y el 4K no lleva etiqueta de espacio de color. El archivo intermedio de 960×720 sí iba etiquetado como BT.709, y las medidas indican que el 4K se codificó con la matriz BT.601, que es la que usa FFmpeg por defecto al convertir de RGB sin etiqueta: decodificado como BT.601, el 4K se parece más al original (diferencia media de 1,2 a 2,0 niveles sobre 255, en 5 fotogramas) que decodificado como BT.709 (de 2,1 a 3,4). Un reproductor que trate el vídeo sin etiqueta como BT.709 lo mostrará 1 a 3 niveles más claro y con colores algo distintos (ITU-R BT.601 y BT.709). Es una desviación pequeña, y se corrige sin recodificar, añadiendo la etiqueta de espacio de color al archivo.</li><li>Las medidas de luminancia y saturación del apartado 5 se hicieron decodificando el 4K como BT.601, que es la lectura con la que se codificó.</li></ul>
-<figure class="img"><div class="rejilla" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-lejano132-antes.jpg" alt="Cantante en plano general, original, a los 132 s." loading="lazy"></div><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-lejano132-despues.jpg" alt="Cantante en plano general, restauración, a los 132 s." loading="lazy"></div></div><div class="rejilla" style="gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-rostro170-antes.jpg" alt="Cara con los brazos abiertos, original, a los 170 s." loading="lazy"></div><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-rostro170-despues.jpg" alt="Cara con los brazos abiertos, restauración, a los 170 s." loading="lazy"></div></div><figcaption><b>Figura 7.</b> Límites. Arriba, cantante en plano general a los 132 s; abajo, su cara con los brazos abiertos a los 170 s (cara de unos 50 px en la entrada, estimados sobre el fotograma). Izquierda: original ampliado. Derecha: restauración. La restauración mejora el contorno y el color, pero las caras no ganan rasgos.</figcaption></figure>
-  </div>
-</section>
-
-<section class="sec gris" id="jr-derechos" aria-labelledby="jr-s10">
-  <div class="in">
-    <span class="num">10 · Autoría, derechos y código</span>
+    <span class="num">9 · Autoría, derechos y código</span>
     <h2 id="jr-s10">De quién es cada cosa, y el código.</h2>
     <p>El proceso es de Javier Ortiz Zamora. Las imágenes y el sonido de la actuación pertenecen a sus titulares de derechos y se muestran con fines docentes y de investigación. Este informe describe el tratamiento técnico y no implica cesión ni licencia de ese material. Los modelos de IA y el software utilizados tienen sus propias licencias: Real-ESRGAN (BSD-3), CodeFormer (licencia S-Lab, solo uso no comercial) y FFmpeg.</p>
 <p>El código de esta ejecución (scripts, medidas y figuras) está en un zip con contraseña en <a href="https://github.com/javierortizzamora/IA/tree/main/remasterizaciones/massiel-1968-4k">github.com/javierortizzamora/IA/…/massiel-1968-4k</a>. Para obtener la contraseña, escribe al autor: <a href="mailto:javier.ortiz@ua.es">javier.ortiz@ua.es</a>.</p>
   </div>
 </section>
 
-<section class="sec" id="jr-bibliografia" aria-labelledby="jr-s11">
+<section class="sec gris" id="jr-bibliografia" aria-labelledby="jr-s11">
   <div class="in">
-    <span class="num">11 · Bibliografía</span>
+    <span class="num">10 · Bibliografía</span>
     <h2 id="jr-s11">Referencias.</h2>
     <ol class="lista refs" style="list-style:decimal;padding-left:2em"><li>Blau, Y. y Michaeli, T. (2018). The perception–distortion tradeoff. <i>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i>, 6228–6237. <a href="https://doi.org/10.1109/CVPR.2018.00652">https://doi.org/10.1109/CVPR.2018.00652</a></li><li>Bradski, G. (2000). The OpenCV Library. <i>Dr. Dobb's Journal of Software Tools</i>.</li><li>Deng, J., Guo, J., Ververas, E., Kotsia, I. y Zafeiriou, S. (2020). RetinaFace: Single-shot multi-level face localisation in the wild. <i>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i>, 5203–5212.</li><li>FFmpeg Developers. Documentación de FFmpeg: filtros scale, pad y crop, y codificadores libx264 y hevc_videotoolbox.</li><li>International Telecommunication Union (2011). <i>Recommendation ITU-R BT.601-7: Studio encoding parameters of digital television for standard 4:3 and wide-screen 16:9 aspect ratios</i>.</li><li>International Telecommunication Union (2015). <i>Recommendation ITU-R BT.709-6: Parameter values for the HDTV standards for production and international programme exchange</i>.</li><li>Ortiz Zamora, J. (2026). Size-aware face restoration for 4K remastering of archival television: a reproducible case study on a 1992 Spanish newscast. Manuscrito, Universidad de Alicante.</li><li>Paszke, A. et al. (2019). PyTorch: An imperative style, high-performance deep learning library. <i>Advances in Neural Information Processing Systems</i>, 32, 8024–8035.</li><li>Pech-Pacheco, J. L., Cristóbal, G., Chamorro-Martínez, J. y Fernández-Valdivia, J. (2000). Diatom autofocusing in brightfield microscopy: a comparative study. <i>15th International Conference on Pattern Recognition (ICPR)</i>. <a href="https://doi.org/10.1109/ICPR.2000.903548">https://doi.org/10.1109/ICPR.2000.903548</a></li><li>Wang, X., Xie, L., Dong, C. y Shan, Y. (2021). Real-ESRGAN: Training real-world blind super-resolution with pure synthetic data. <i>IEEE/CVF International Conference on Computer Vision Workshops</i>, 1905–1914.</li><li>Zhou, S., Chan, K. C. K., Li, C. y Loy, C. C. (2022). Towards robust blind face restoration with codebook lookup transformer. <i>Advances in Neural Information Processing Systems</i>, 35, 30599–30611.</li></ol>
   </div>
@@ -385,13 +374,13 @@ JR_MEZCLA_CARA=0.7 python remaster4k.py Massiel_La_la_la_mitad_960x720.mp4 --mod
   document.querySelectorAll('#jr .jr-dual').forEach(function(box){
     var vs=box.querySelectorAll('video'); var o=vs[0], r=vs[1]; if(!o||!r) return;
     var play=box.querySelector('.jr-play'), seek=box.querySelector('.jr-seek'), tm=box.querySelector('.jr-time'), mu=box.querySelector('.jr-mute');
-    var dragging=false, soundOn='r';
+    var dragging=false, soundOn=true;
     function fmt(s){s=Math.max(0,s||0);var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+(x<10?'0':'')+x;}
     function dur(){return r.duration||12;}
     function setT(t){try{r.currentTime=t;o.currentTime=t;}catch(e){}}
     function ui(){ if(!dragging) seek.value=Math.round(1000*(r.currentTime/dur())); tm.textContent=fmt(r.currentTime)+' / '+fmt(dur()); }
     function pl(v){var p=v.play(); if(p){p.catch(function(){});}}
-    function setSound(){ o.muted=(soundOn!=='o'); r.muted=(soundOn!=='r'); mu.textContent='Sonido: '+(soundOn==='r'?'restaurado':'original'); mu.setAttribute('aria-pressed',soundOn==='o'?'true':'false'); }
+    function setSound(){ o.muted=true; r.muted=!soundOn; mu.textContent='Sonido: '+(soundOn?'activado':'silenciado'); mu.setAttribute('aria-pressed',soundOn?'false':'true'); }
     setSound();
     play.addEventListener('click',function(){
       if(r.paused){ if(r.ended){setT(0);} o.currentTime=r.currentTime; pl(r); pl(o); play.textContent='❚❚ Pausa'; play.setAttribute('aria-label','Pausar los dos vídeos'); }
@@ -405,7 +394,7 @@ JR_MEZCLA_CARA=0.7 python remaster4k.py Massiel_La_la_la_mitad_960x720.mp4 --mod
     o.addEventListener('waiting',function(){ if(r.paused){return;} r.pause(); var f=function(){o.removeEventListener('playing',f); pl(r);}; o.addEventListener('playing',f); });
     seek.addEventListener('input',function(){ dragging=true; var t=dur()*seek.value/1000; setT(t); tm.textContent=fmt(t)+' / '+fmt(dur()); });
     seek.addEventListener('change',function(){ dragging=false; });
-    mu.addEventListener('click',function(){ soundOn=(soundOn==='r'?'o':'r'); setSound(); });
+    mu.addEventListener('click',function(){ soundOn=!soundOn; setSound(); });
     r.addEventListener('loadedmetadata',ui);
   });
 })();
