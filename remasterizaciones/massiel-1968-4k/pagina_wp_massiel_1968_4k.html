@@ -1,0 +1,306 @@
+<!-- wp:html -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+<style>#jr .jr-par{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1280px;margin:0 auto}#jr .jr-par .marco{margin-top:0;aspect-ratio:4/3}@media(max-width:560px){#jr .jr-par{grid-template-columns:1fr}}#jr .jr-ctl{display:flex;align-items:center;gap:14px;max-width:1280px;margin:14px auto 0;color:#f5f5f7}#jr .jr-ctl button{appearance:none;border:0;border-radius:980px;background:#0071e3;color:#fff;font:600 15px/1 'Inter Tight',system-ui,sans-serif;padding:11px 20px;cursor:pointer}#jr .jr-ctl button.sec2{background:rgba(255,255,255,.14)}#jr .jr-ctl input[type=range]{flex:1;min-width:80px;accent-color:#0071e3}#jr .jr-ctl output{font-variant-numeric:tabular-nums;font-size:14px;min-width:88px;text-align:right}#jr .sec .jr-ctl{color:#1d1d1f}#jr .sec .jr-ctl button.sec2{background:#e8e8ed;color:#1d1d1f}#jr .jr-dual{margin-top:28px}#jr .hero .jr-dual{margin-top:0}#jr .tabla table{min-width:560px}#jr .tabla caption{caption-side:bottom}</style>
+<div id="jr" lang="es">
+<a class="salto" href="#jr-contenido">Saltar al contenido</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="nav-marca" href="https://javierortizzamora.es/">Javier Ortiz Zamora</a>
+    <nav aria-label="Secciones de la investigación">
+      <ul>
+        <li><a href="#jr-ver">Antes y después</a></li>
+        <li><a href="#jr-pipeline">Pipeline</a></li>
+        <li><a href="#jr-versiones">Por qué este pipeline</a></li>
+        <li><a href="#jr-resultados">Resultados</a></li>
+        <li><a href="#jr-limites">Limitaciones</a></li>
+        <li><a href="#jr-bibliografia">Bibliografía</a></li>
+        <li class="li-cta"><a class="cta" href="#jr-ver">Ver la restauración</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="jr-contenido" tabindex="-1">
+<section class="hero" aria-labelledby="jr-h1">
+  <span class="pre">Investigación · Restauración de archivo con IA</span>
+  <h1 id="jr-h1">Massiel, «La, la, la» (Eurovisión 1968) en 4K y 50 fps.</h1>
+  <p class="sub">Un archivo de 1920×1440 píxeles llevado a 3840×2160, con las caras restauradas según su tamaño y sin tocar el sonido. Debajo, el original y la restauración se reproducen a la vez.</p>
+  <p class="autor">Por <a href="mailto:javier.ortiz@ua.es">Javier Ortiz Zamora<span class="sr"> (escribir un correo a javier.ortiz@ua.es)</span></a> · Universidad de Alicante · Eurovisión 1968</p>
+  <div class="ctas"><a class="btn" href="#jr-ver">Ver la restauración</a></div>
+  <div style="margin-top:clamp(32px,5vw,52px)"><div class="jr-dual" data-dur="12" id="jr-ver">
+  <div class="jr-par">
+    <div class="marco"><video muted playsinline preload="metadata" poster="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-p096-antes.jpg" aria-label="Fragmento original"><source src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-antes_96.mp4" type="video/mp4"></video><span class="etiqueta">Original</span></div>
+    <div class="marco"><video playsinline preload="metadata" poster="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-p096-despues.jpg" aria-label="Fragmento restaurado en 4K"><source src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-despues_96.mp4" type="video/mp4"></video><span class="etiqueta">Restaurado 4K</span></div>
+  </div>
+  <div class="jr-ctl" role="group" aria-label="Control de los dos vídeos">
+    <button type="button" class="jr-play" aria-label="Reproducir los dos vídeos">▶ Reproducir</button>
+    <input type="range" class="jr-seek" min="0" max="1000" value="0" aria-label="Posición en los dos vídeos">
+    <output class="jr-time">0:00 / 0:12</output>
+    <button type="button" class="jr-mute sec2" aria-pressed="false">Sonido: restaurado</button>
+  </div>
+  <p class="ayuda" style="text-align:center;margin-top:10px">Los dos vídeos se mueven a la vez. Izquierda, el original ampliado (1440p, 50 fps); derecha, la restauración (4K y 50 fps, aquí a 1280×960). Clip 1 · primeros planos (de 1:36 a 1:48 del vídeo completo).</p>
+</div></div>
+</section>
+
+<section class="cifras" aria-label="El trabajo en cifras">
+  <ul><li><b>×6,3</b><span>nitidez mediana frente al original (laplaciano, 46 fotogramas; mejoran todos)</span></li><li><b>9.343</b><span>caras restauradas, de las 20.897 detectadas (45 %)</span></li><li><b>9310</b><span>fotogramas a 50 fps (186,2 s), con el sonido original</span></li><li><b>4K · 5 h</b><span>3840×2160, HEVC; 304 min de cálculo (98 por minuto de vídeo)</span></li></ul>
+  <p class="aviso"><strong>Alcance de las medidas.</strong> Las cifras de nitidez salen de 46 fotogramas, uno cada 4 s (de 2 s a 182 s), no de los 9310 del vídeo. No existe una imagen de referencia «real» con la que medir la fidelidad, y la restauración de caras reconstruye textura con un modelo generativo: parte del detalle es verosímil, no recuperado. La comparación entre entrada completa y entrada reducida (apartado 4.1) sale de un solo fragmento de 3 s. El apartado 9 recoge las limitaciones. Todos los tiempos citados (fotogramas, clips, gráficas) se refieren al vídeo completo procesado, de 186,2 s; en las versiones recortadas de 182,7 s, que empiezan 3,5 s después, hay que restarles 3,5 s.</p>
+</section>
+
+<section class="sec" aria-labelledby="jr-s1">
+  <div class="in">
+    <span class="num">1 · El material de partida</span>
+    <h2 id="jr-s1">Un archivo blando, de 1440p.</h2>
+    <p>El archivo de partida es una descarga de YouTube de la actuación con la que Massiel ganó el Festival de Eurovisión de 1968. Mide 1920×1440 píxeles (4:3), va a 50 fotogramas por segundo en vídeo progresivo, en H.264 a unos 4,5 Mb/s, y dura 186,2 s (9310 fotogramas). El audio es AAC a 128 kb/s. El vídeo ya está en color y está etiquetado como BT.709.</p>
+<p>Es un archivo blando para su tamaño: la varianza del laplaciano, ampliado a 2880×2160 para poder compararlo, vale 2,0 de media, del orden de los de informes anteriores medidos igual (0,96 en el debate de 1993; 2,09 en Karina 1971). Además, la prueba del apartado 4.1 sugiere que el detalle real del archivo no llega más allá de unos 960×720 píxeles; es una inferencia, no un dato del archivo. No consta de dónde viene el 50 fps: el archivo es progresivo y este trabajo no ha añadido ninguna interpolación.</p>
+<p>El vídeo alterna la orquesta y el director (primeros segundos), planos enteros de Massiel con el decorado de estrellas, tres coristas, planos medios y primeros planos de la cantante, un plano general del escenario y, hacia el final, el plano con los brazos abiertos y el rótulo «LA, LA, LA». Esa variedad de tamaños de cara es justo lo que hace que el tamaño de la cara decida qué se restaura (apartado 4.2).</p>
+  </div>
+</section>
+
+<section class="sec gris" id="jr-ver2" aria-labelledby="jr-ver2">
+  <div class="in">
+    <span class="num">2 · Antes y después, en el mismo instante</span>
+    <h2 id="jr-ver2">Antes y después, en el mismo instante.</h2>
+    <p>A la izquierda, el original ampliado; a la derecha, la restauración final recortada al mismo encuadre. Fotograma a los 156 s.</p>
+<figure class="img"><div class="rejilla" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><p style="font-size:14px;font-weight:600;color:#6e6e73;margin-bottom:6px">Original (1440p, ampliado)</p><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-p156-antes.jpg" alt="Fotograma original a los 156 s." loading="lazy"></div><div><p style="font-size:14px;font-weight:600;color:#6e6e73;margin-bottom:6px">Restauración 4K</p><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-p156-despues.jpg" alt="El mismo fotograma restaurado." loading="lazy"></div></div><figcaption><b>Massiel · «La, la, la» · fotograma a los 156 s.</b> <b>Antes:</b> 1920×1440, H.264, 4,5 Mb/s · <b>Después:</b> 3840×2160, HEVC, 50 Mb/s (imagen de 2880×2160)</figcaption></figure>
+<div class="jr-dual" data-dur="12" id="jr-clip2">
+  <div class="jr-par">
+    <div class="marco"><video muted playsinline preload="metadata" poster="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-p170-antes.jpg" aria-label="Fragmento original"><source src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-antes_164.mp4" type="video/mp4"></video><span class="etiqueta">Original</span></div>
+    <div class="marco"><video playsinline preload="metadata" poster="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-p170-despues.jpg" aria-label="Fragmento restaurado en 4K"><source src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-despues_164.mp4" type="video/mp4"></video><span class="etiqueta">Restaurado 4K</span></div>
+  </div>
+  <div class="jr-ctl" role="group" aria-label="Control de los dos vídeos">
+    <button type="button" class="jr-play" aria-label="Reproducir los dos vídeos">▶ Reproducir</button>
+    <input type="range" class="jr-seek" min="0" max="1000" value="0" aria-label="Posición en los dos vídeos">
+    <output class="jr-time">0:00 / 0:12</output>
+    <button type="button" class="jr-mute sec2" aria-pressed="false">Sonido: restaurado</button>
+  </div>
+  <p class="ayuda" style="text-align:center;margin-top:10px">Clip 2 · plano entero y brazos abiertos (de 2:44 a 2:56 del vídeo completo). Los dos vídeos se mueven a la vez; izquierda, el original ampliado; derecha, la restauración a 1280×960 y 50 fps. Son una muestra, no el vídeo completo.</p>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="jr-pipeline" aria-labelledby="jr-s3">
+  <div class="in">
+    <span class="num">3 · El pipeline, paso a paso</span>
+    <h2 id="jr-s3">El pipeline, paso a paso.</h2>
+    <p>El método es el de los informes anteriores (Antena 3 Noticias 1992, Karina 1971 y debate de 1993), con la rampa estándar de tamaño de cara. Las particularidades de esta ejecución son que la imagen que entra en la IA es la reducida a la mitad, que la cara restaurada se mezcla como máximo al 70 % y que no hace falta RIFE. No hay colorización, interpolación de fotogramas ni restauración de audio, porque el original ya trae color, 50 fps y su propio sonido.</p>
+<figure class="img"><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-fig-pipeline.png" alt="Esquema del pipeline: reducción, escalado, rama de caras, mezcla y salida." loading="lazy"><figcaption><b>Figura 1.</b> Pipeline de la remasterización. La rama de caras (paso 3) trabaja en paralelo sobre el mismo fotograma de 960×720 y se mezcla con la imagen escalada en el paso 4.</figcaption></figure>
+<ol class="lista" style="list-style:decimal;padding-left:2em"><li><b>Reducción a la mitad.</b> FFmpeg baja el vídeo de 1920×1440 a 960×720 con el filtro de área y lo guarda con x264 a CRF 10 (141,9 MB; 5,87 Mb/s), con el audio recodificado a AAC 256 kb/s. Esa imagen es la que ve la IA.</li><li><b>Escalado ×4.</b> Real-ESRGAN (<code>realesr-general-x4v3</code>) amplía cada fotograma a 3840×2880. El modelo es la mezcla al 50 % de los pesos del modelo general y de su variante con más limpieza de ruido (<code>wdn</code>), lo que equivale a un parámetro de ruido de 0,5. Se ejecuta en la GPU del Mac (PyTorch con el backend MPS).</li><li><b>Caras.</b> RetinaFace (ResNet-50) localiza las caras en el fotograma de 960×720. Cada una se alinea, se lleva a 512×512 y CodeFormer (peso de fidelidad 0,85, con normalización AdaIN) la rehace. El peso con que esa cara restaurada se usa depende del ancho de la cara en la entrada: 0 por debajo de 40 px, lineal de 40 a 90 px y 1 a partir de 90 px.</li><li><b>Mezcla.</b> Cada cara con peso mayor que 0 se pega sobre la imagen escalada con una máscara que cubre su caja ampliada un 25 % por cada lado y tiene un borde difuminado (gaussiana de unos 24 px de desviación sobre 3840×2880). El peso de la máscara se multiplica por 0,7: la cara restaurada aporta como máximo el 70 % de la cara final y la imagen de Real-ESRGAN, el resto. Fuera de las caras la imagen no se toca.</li><li><b>Salida.</b> La imagen de 3840×2880 se reduce con Lanczos a 2880×2160 (el 4:3 conserva su forma) y se centra en un lienzo de 3840×2160 con bandas negras de 480 px a cada lado. Se codifica en HEVC con el codificador de hardware de Apple a 50 Mb/s y 50 fps. El audio es el del archivo de 960×720, sin más cambio que la recodificación.</li></ol>
+<details><summary>Ver los comandos</summary><pre><code># 1. reducción a la mitad (50 fps y audio originales)
+ffmpeg -i Massiel_La_la_la_Eurovision_1968_1440p50.mp4 -vf scale=960:720:flags=area \
+       -c:v libx264 -crf 10 -preset fast -c:a aac -b:a 256k Massiel_La_la_la_mitad_960x720.mp4
+# 2 a 5. escalado x4, caras, mezcla al 70 % y salida 4K (reanudable con --saltar-hechos)
+JR_MEZCLA_CARA=0.7 python remaster4k.py Massiel_La_la_la_mitad_960x720.mp4 --modo caras \
+       --w 0.85 --cara-min 40 --cara-plena 90 --denoise 0.5 --aspecto 4:3 --recorte no \
+       --desentrelazar no --saltar-hechos</code></pre></details>
+<div class="nota">Coste en un equipo Apple Silicon: 304,3 min para los 186,2 s (0,51 fotogramas por segundo), es decir, 98 min de cálculo por cada minuto de vídeo. El archivo final pesa 1,16 GB (49,8 Mb/s).</div>
+  </div>
+</section>
+
+<section class="sec gris" id="jr-versiones" aria-labelledby="jr-s4">
+  <div class="in">
+    <span class="num">4 · Por qué se eligió este pipeline</span>
+    <h2 id="jr-s4">Por qué este pipeline y no otro.</h2>
+    <h3>4.1 Entrada completa frente a entrada reducida</h3>
+<p>Antes de lanzar las cinco horas se probaron tres variantes sobre 3 s (de 95 s a 98 s, 150 fotogramas): <b>L</b>, ampliación con Lanczos sin IA; <b>A</b>, el mismo pipeline con el fotograma completo de 1920×1440 como entrada; y <b>B</b>, el mismo pipeline con la entrada reducida a 960×720. A salió con 473 min de cálculo por minuto de vídeo (1419,5 s para los 150 fotogramas) y B con 98 (el dato de la ejecución completa), 4,8 veces menos. Extrapolado a las 3,1 min del vídeo, A habría necesitado unas 24,5 h frente a las 5,1 h reales.</p>
+<figure class="img"><div class="rejilla" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div><p style="font-size:14px;font-weight:600;color:#6e6e73;margin-bottom:6px">L · Lanczos</p><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-prueba-L.jpg" alt="Recorte del ojo con ampliación Lanczos." loading="lazy"></div><div><p style="font-size:14px;font-weight:600;color:#6e6e73;margin-bottom:6px">A · entrada 1440p</p><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-prueba-A.jpg" alt="Recorte del ojo con entrada completa." loading="lazy"></div><div><p style="font-size:14px;font-weight:600;color:#6e6e73;margin-bottom:6px">B · entrada 960×720</p><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-prueba-B.jpg" alt="Recorte del ojo con entrada reducida." loading="lazy"></div></div><figcaption><b>Figura 2.</b> Recorte del ojo y la oreja a los 96,5 s, a la misma escala (1 píxel del recorte = 1 píxel de la salida de 2880×2160). A y B son indistinguibles a simple vista en este recorte; B tiene algo más de grano fino en el borde del pelo.</figcaption></figure>
+<p>La varianza del laplaciano da a B cuatro veces la de A (8,9 frente a 2,2 de media en cinco fotogramas de 95,5 s a 97,5 s; L, 2,0; original, 1,2). Esa cifra no se interpreta como cuatro veces más detalle: en el fotograma de 96,5 s, al medir sobre versiones reducidas a la mitad y a la cuarta parte, la relación B/A baja a 1,6 y a 1,3, y la intensidad de los bordes (percentil 99 del gradiente de Sobel) es la misma en A y B (43,0 y 43,9; L, 38,0). La explicación más probable, que no se ha comprobado, es de escala: en A, la salida de la IA (7680×5760) se reduce 2,7 veces para llegar a 2880×2160 y se promedia la textura más fina, mientras que en B (3840×2880) solo se reduce 1,3 veces y esa textura llega a la salida. Es la advertencia habitual de las métricas de nitidez: miden energía de alta frecuencia, no calidad percibida (Blau y Michaeli, 2018).</p>
+<figure class="img"><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-fig-prueba.png" alt="Coste de las pruebas A y B y razón de laplacianos por escala." loading="lazy"><figcaption><b>Figura 3.</b> Izquierda: coste de cálculo de A y B. Derecha: varianza del laplaciano del fotograma de 96,5 s medida a la escala de salida, a la mitad y a la cuarta parte. La ventaja de B se reduce al subir la escala de medida.</figcaption></figure>
+<p>Con A y B visualmente equivalentes en el recorte y un coste 4,8 veces menor, se eligió B. Es una decisión con una sola prueba de 3 s, de un primer plano; no se ha comprobado en planos generales ni en el resto del vídeo.</p>
+<h3>4.2 La rampa de tamaño de cara: 40 a 90 px</h3>
+<p>Un modelo de caras como CodeFormer rehace los rasgos a partir de un patrón aprendido; con una cara de pocos píxeles, no hay información que respetar y el modelo la inventa (el aspecto «de cera» o de máscara). Por eso el peso con que se usa depende del ancho de la cara en la entrada, medido por RetinaFace. Se mantuvo la rampa estándar de informes anteriores, de 40 a 90 px, sobre la imagen de 960×720.</p>
+<p>El efecto en este vídeo es muy visible: de las 20.897 caras que RetinaFace detectó en los 9310 fotogramas, 11.554 (55 %) quedaron por debajo de 40 px y no se tocaron, 5.043 (24 %) recibieron una restauración gradual y 4.300 (21 %) la plena. Es probable que buena parte de las caras pequeñas sean del público, de la orquesta y de las coristas en los planos generales, y no de la cantante; no se ha desglosado.</p>
+<figure class="img"><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-fig-rampa.png" alt="Rampa de peso por tamaño de cara y reparto de las caras detectadas." loading="lazy"><figcaption><b>Figura 4.</b> Izquierda: peso de CodeFormer según el ancho de la cara en la entrada (azul) y mezcla efectiva en la imagen tras el tope de 0,7 (rojo). Derecha: reparto de las caras detectadas en la ejecución real.</figcaption></figure>
+<h3>4.3 Mezcla máxima del 70 % y ruido 0,5</h3>
+<p>El valor por defecto del script (<code>JR_MEZCLA_CARA=1.0</code>) sustituye la cara por la restaurada al 100 %. Aquí se fijó en 0,7: aun en las caras mayores, un 30 % de la cara sale de la imagen de Real-ESRGAN, con su grano y su textura de época. Es un ajuste de criterio visual, no de medida; el efecto es que la cara restaurada se integra mejor con el resto de la imagen. El parámetro de ruido de Real-ESRGAN se dejó en 0,5, el valor de los informes anteriores.</p>
+<h3>4.4 Lo que no se hizo, y por qué</h3>
+<ul class="lista"><li><b>Colorización:</b> el vídeo ya está en color.</li><li><b>Interpolación de fotogramas (RIFE):</b> el archivo ya va a 50 fps. Los informes de Antena 3, Karina y el debate necesitaron RIFE para pasar de 25 a 50 fps; aquí no hace falta.</li><li><b>Antibloques y limpieza previa:</b> a diferencia del debate de 1993, no se aplicó. La reducción a la mitad con filtro de área atenúa de por sí el ruido y los artefactos de compresión más finos; no se ha medido su efecto.</li><li><b>Audio:</b> no se restauró. El sonido pasa de AAC a 128 kb/s a AAC a 256 kb/s: más bitrate no recupera nada, solo evita otra pérdida.</li></ul>
+  </div>
+</section>
+
+<section class="sec" id="jr-resultados" aria-labelledby="jr-s5">
+  <div class="in">
+    <span class="num">5 · Resultados en todo el vídeo</span>
+    <h2 id="jr-s5">Resultados en todo el vídeo.</h2>
+    <p>Se midieron 46 fotogramas, uno cada 4 s de 2 s a 182 s. El original se amplía de forma bicúbica a 2880×2160 y la restauración se recorta a su imagen de 2880×2160 antes de medir. La nitidez es la varianza del laplaciano sobre la luminancia (Pech-Pacheco et al., 2000), implementada con OpenCV (Bradski, 2000).</p>
+<figure class="img"><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-fig-serie.png" alt="Nitidez del original y de la restauración a lo largo del vídeo." loading="lazy"><figcaption><b>Figura 5.</b> Nitidez (varianza del laplaciano) del original ampliado y de la restauración, un fotograma cada 4 s. El pico de los 134 s es el plano general con el decorado de estrellas, con mucho detalle fino por sí mismo.</figcaption></figure>
+<div class="tabla"><table>
+<caption>Medidas sobre 46 fotogramas (de 2 s a 182 s, cada 4 s).</caption>
+<thead><tr><th>Medida</th><th class="n">Original</th><th class="n">Restauración</th></tr></thead>
+<tbody>
+<tr><td>Nitidez, laplaciano (media)</td><td class="n">2,03</td><td class="n">13,2</td></tr>
+<tr><td>Nitidez, laplaciano (mediana)</td><td class="n">1,88</td><td class="n">12,1</td></tr>
+<tr><td>Relación de medias</td><td class="n">—</td><td class="n">×6,5</td></tr>
+<tr><td>Relación fotograma a fotograma (mediana)</td><td class="n">—</td><td class="n">×6,3</td></tr>
+<tr><td>Relación mínima / máxima</td><td class="n">—</td><td class="n">×4,0 (182 s) / ×12,5 (154 s)</td></tr>
+<tr><td>Luminancia media (0-255)</td><td class="n">51,8</td><td class="n">52,3</td></tr>
+<tr><td>Saturación media (HSV, 0-255)</td><td class="n">124,4</td><td class="n">123,1</td></tr>
+</tbody>
+</table></div>
+<p>En los 46 fotogramas medidos la nitidez sube; ninguno baja de ×4,0. La luminancia y la saturación medias casi no cambian (+1 % y −1 %), así que el brillo y el color del original se conservan en promedio. Parte del salto se debe a que el original es muy blando, y parte a que el laplaciano también sube con el ruido y con el detalle inventado.</p>
+<h3>5.1 Qué se ve</h3>
+<p>En los primeros planos (96, 108 y 156 s) se recuperan las pestañas, las cejas, la textura de la piel y el borde de los dientes. En los planos enteros (20 y 34 s) ganan definición el estampado del vestido y los radios del decorado, y en el plano de las coristas (56 s) el pelo y los adornos del cuello. Las figuras siguientes muestran recortes de 1 píxel a 1 píxel de la salida de 2880×2160.</p>
+<figure class="img"><div class="rejilla" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-ojos96-antes.jpg" alt="Ojo, original, a los 96 s." loading="lazy"></div><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-ojos96-despues.jpg" alt="Ojo, restauración, a los 96 s." loading="lazy"></div></div><figcaption><b>Figura 6a.</b> Ojo a los 96 s. Izquierda: original ampliado. Derecha: restauración.</figcaption></figure>
+<figure class="img"><div class="rejilla" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-perfil108-antes.jpg" alt="Perfil, original, a los 108 s." loading="lazy"></div><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-perfil108-despues.jpg" alt="Perfil, restauración, a los 108 s." loading="lazy"></div></div><figcaption><b>Figura 6b.</b> Perfil a los 108 s. Izquierda: original ampliado. Derecha: restauración.</figcaption></figure>
+<figure class="img"><div class="rejilla" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-boca156-antes.jpg" alt="Boca y nariz, original, a los 156 s." loading="lazy"></div><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-boca156-despues.jpg" alt="Boca y nariz, restauración, a los 156 s." loading="lazy"></div></div><figcaption><b>Figura 6c.</b> Nariz y boca a los 156 s. Izquierda: original ampliado. Derecha: restauración.</figcaption></figure>
+<figure class="img"><div class="rejilla" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-coristas56-antes.jpg" alt="Coristas, original, a los 56 s." loading="lazy"></div><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-coristas56-despues.jpg" alt="Coristas, restauración, a los 56 s." loading="lazy"></div></div><figcaption><b>Figura 6d.</b> Las tres coristas a los 56 s. Izquierda: original ampliado. Derecha: restauración.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec gris" aria-labelledby="jr-s6">
+  <div class="in">
+    <span class="num">6 · Comparación con otras remasterizaciones</span>
+    <h2 id="jr-s6">Cómo se compara con las otras restauraciones.</h2>
+    <p>El método de caras es el mismo en todos los casos. Cambian los umbrales, que dependen del tamaño de las caras de cada material, y lo que se hace antes y después.</p>
+<div class="tabla"><table>
+<caption>Resumen de las remasterizaciones con el mismo método. Los datos de cada fila proceden de sus informes y scripts.</caption>
+<thead><tr><th>Trabajo</th><th>Entrada</th><th>Restauración de caras</th><th>Suavizado temporal</th><th>Salida</th></tr></thead>
+<tbody>
+<tr><td>Antena 3 Noticias 1992</td><td>640×480, 25 fps, color</td><td>Rampa 40-90 px, peso 0,85</td><td>No</td><td>4K a 50 fps (RIFE)</td></tr>
+<tr><td>Raphael, Eurovisión 1966</td><td>1920×1080 en blanco y negro, colorizado y reducido a 960×540</td><td>Rampa 120-180 px, peso 0,85</td><td>Sí: 3 fotogramas y enfoque suave</td><td>4K</td></tr>
+<tr><td>Karina, Eurovisión 1971</td><td>1440×1080, 50 fps; se reduce a 720×540 y 25 fps</td><td>Rampa 40-90 px, peso 0,85</td><td>No; enfoque de luminancia</td><td>4K a 50 fps (RIFE)</td></tr>
+<tr><td>Debate González–Aznar, 1993</td><td>360×288, 25 fps, color, 5:4</td><td>Rampa 30-70 px (adaptada), peso 0,85</td><td>No; enfoque de luminancia</td><td>4K a 50 fps (RIFE), plano general con la cara original</td></tr>
+<tr class="final"><td><b>Massiel, Eurovisión 1968</b></td><td><b>1920×1440, 50 fps, color; se reduce a 960×720 y se mantienen los 50 fps</b></td><td><b>Rampa 40-90 px, peso 0,85, mezcla máxima 0,7</b></td><td><b>No; sin enfoque añadido</b></td><td><b>4K a 50 fps (sin RIFE: el original ya iba a 50 fps)</b></td></tr>
+</tbody>
+</table></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="jr-s7">
+  <div class="in">
+    <span class="num">7 · Qué aporta este trabajo respecto a los anteriores</span>
+    <h2 id="jr-s7">Qué aporta respecto a las anteriores.</h2>
+    <p>Karina, también de Eurovisión y también a 50 fps, se redujo a 720×540 y a 25 fps para luego interpolar de nuevo con RIFE. Aquí se conserva el 50 fps del archivo y se evita ese paso. Es además más larga que el debate de 1993 (186,2 s frente a 70 s) y usa el tope de mezcla al 70 % en las caras. La prueba del apartado 4.1 sugiere que, con material de 1440p de origen web, reducir a la mitad antes de escalar cuesta 4,8 veces menos y no empeora el detalle visible; conviene repetirla con otros materiales antes de generalizarla.</p>
+  </div>
+</section>
+
+<section class="sec gris" aria-labelledby="jr-s8">
+  <div class="in">
+    <span class="num">8 · Cronología</span>
+    <h2 id="jr-s8">Cronología.</h2>
+    <ol class="lista" style="list-style:decimal;padding-left:2em"><li>Se partió del archivo de 1440p a 50 fps de YouTube y se revisaron algunos de sus fotogramas.</li><li>Se probaron 3 s (95-98 s) con Lanczos, con entrada completa (A) y con entrada reducida (B), y se compararon a simple vista y con medidas.</li><li>Se eligió B y se lanzó la ejecución completa, preparada para poder pararse y reanudarse. Duró 304,3 min.</li><li>Se revisó el resultado comparando 10 fotogramas con el original y se midió la nitidez en 46 fotogramas.</li><li>Para la versión publicable se quitaron los primeros 3,5 s (la presentación con el rótulo del nombre y el fundido encadenado hacia la orquesta) del original y del 4K, de modo que siguen sincronizados, y se añadió a ambos un fundido a negro de 2 s al final (imagen y sonido). El vídeo pasa a durar 182,7 s (9135 fotogramas).</li></ol>
+  </div>
+</section>
+
+<section class="sec" id="jr-limites" aria-labelledby="jr-s9">
+  <div class="in">
+    <span class="num">9 · Limitaciones</span>
+    <h2 id="jr-s9">Lo que no está resuelto.</h2>
+    <ul class="lista"><li>Las medidas de nitidez salen de 46 fotogramas cada 4 s, no de los 9310. No se muestrearon los últimos 4 s.</li><li>El laplaciano también sube con el ruido, los halos y el detalle inventado, y no distingue detalle real de detalle verosímil. No hay imagen de referencia y no se ha medido la fidelidad de identidad de las caras.</li><li>Las caras pequeñas quedan tan blandas como en el original: el 55 % de las caras detectadas no recibió restauración. En el plano general (132 s) y en el de los brazos abiertos (170 s) la cantante sigue siendo una cara blanda; es lo previsto, porque el modelo no inventa rasgos donde no hay información (figura 7).</li><li>La comparación entre entrada completa y reducida se hizo en un solo fragmento de 3 s y se valoró a simple vista en un recorte; las métricas no la deciden (apartado 4.1).</li><li>El tope del 70 % en la mezcla es una decisión de criterio visual, sin medida que la respalde.</li><li>El 50 fps es el del archivo de origen; no se sabe si procede de un original de 50 campos o de un proceso previo, y aquí no se interpoló.</li><li>El audio no se restauró.</li><li>El color: el original va etiquetado como BT.709 y el 4K no lleva etiqueta de espacio de color. El archivo intermedio de 960×720 sí iba etiquetado como BT.709, y las medidas indican que el 4K se codificó con la matriz BT.601, que es la que usa FFmpeg por defecto al convertir de RGB sin etiqueta: decodificado como BT.601, el 4K se parece más al original (diferencia media de 1,2 a 2,0 niveles sobre 255, en 5 fotogramas) que decodificado como BT.709 (de 2,1 a 3,4). Un reproductor que trate el vídeo sin etiqueta como BT.709 lo mostrará 1 a 3 niveles más claro y con colores algo distintos (ITU-R BT.601 y BT.709). Es una desviación pequeña, y se corrige sin recodificar, añadiendo la etiqueta de espacio de color al archivo.</li><li>Las medidas de luminancia y saturación del apartado 5 se hicieron decodificando el 4K como BT.601, que es la lectura con la que se codificó.</li></ul>
+<figure class="img"><div class="rejilla" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-lejano132-antes.jpg" alt="Cantante en plano general, original, a los 132 s." loading="lazy"></div><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-lejano132-despues.jpg" alt="Cantante en plano general, restauración, a los 132 s." loading="lazy"></div></div><div class="rejilla" style="gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-rostro170-antes.jpg" alt="Cara con los brazos abiertos, original, a los 170 s." loading="lazy"></div><div><img src="https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-d-rostro170-despues.jpg" alt="Cara con los brazos abiertos, restauración, a los 170 s." loading="lazy"></div></div><figcaption><b>Figura 7.</b> Límites. Arriba, cantante en plano general a los 132 s; abajo, su cara con los brazos abiertos a los 170 s (cara de unos 50 px en la entrada, estimados sobre el fotograma). Izquierda: original ampliado. Derecha: restauración. La restauración mejora el contorno y el color, pero las caras no ganan rasgos.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec gris" id="jr-derechos" aria-labelledby="jr-s10">
+  <div class="in">
+    <span class="num">10 · Autoría, derechos y código</span>
+    <h2 id="jr-s10">De quién es cada cosa, y el código.</h2>
+    <p>El proceso es de Javier Ortiz Zamora. Las imágenes y el sonido de la actuación pertenecen a sus titulares de derechos y se muestran con fines docentes y de investigación. Este informe describe el tratamiento técnico y no implica cesión ni licencia de ese material. Los modelos de IA y el software utilizados tienen sus propias licencias: Real-ESRGAN (BSD-3), CodeFormer (licencia S-Lab, solo uso no comercial) y FFmpeg.</p>
+<p>El código de esta ejecución (scripts, medidas y figuras) está en un zip con contraseña en <a href="https://github.com/javierortizzamora/IA/tree/main/remasterizaciones/massiel-1968-4k">github.com/javierortizzamora/IA/…/massiel-1968-4k</a>. Para obtener la contraseña, escribe al autor: <a href="mailto:javier.ortiz@ua.es">javier.ortiz@ua.es</a>.</p>
+  </div>
+</section>
+
+<section class="sec" id="jr-bibliografia" aria-labelledby="jr-s11">
+  <div class="in">
+    <span class="num">11 · Bibliografía</span>
+    <h2 id="jr-s11">Referencias.</h2>
+    <ol class="lista refs" style="list-style:decimal;padding-left:2em"><li>Blau, Y. y Michaeli, T. (2018). The perception–distortion tradeoff. <i>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i>, 6228–6237. <a href="https://doi.org/10.1109/CVPR.2018.00652">https://doi.org/10.1109/CVPR.2018.00652</a></li><li>Bradski, G. (2000). The OpenCV Library. <i>Dr. Dobb's Journal of Software Tools</i>.</li><li>Deng, J., Guo, J., Ververas, E., Kotsia, I. y Zafeiriou, S. (2020). RetinaFace: Single-shot multi-level face localisation in the wild. <i>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i>, 5203–5212.</li><li>FFmpeg Developers. Documentación de FFmpeg: filtros scale, pad y crop, y codificadores libx264 y hevc_videotoolbox.</li><li>International Telecommunication Union (2011). <i>Recommendation ITU-R BT.601-7: Studio encoding parameters of digital television for standard 4:3 and wide-screen 16:9 aspect ratios</i>.</li><li>International Telecommunication Union (2015). <i>Recommendation ITU-R BT.709-6: Parameter values for the HDTV standards for production and international programme exchange</i>.</li><li>Ortiz Zamora, J. (2026). Size-aware face restoration for 4K remastering of archival television: a reproducible case study on a 1992 Spanish newscast. Manuscrito, Universidad de Alicante.</li><li>Paszke, A. et al. (2019). PyTorch: An imperative style, high-performance deep learning library. <i>Advances in Neural Information Processing Systems</i>, 32, 8024–8035.</li><li>Pech-Pacheco, J. L., Cristóbal, G., Chamorro-Martínez, J. y Fernández-Valdivia, J. (2000). Diatom autofocusing in brightfield microscopy: a comparative study. <i>15th International Conference on Pattern Recognition (ICPR)</i>. <a href="https://doi.org/10.1109/ICPR.2000.903548">https://doi.org/10.1109/ICPR.2000.903548</a></li><li>Wang, X., Xie, L., Dong, C. y Shan, Y. (2021). Real-ESRGAN: Training real-world blind super-resolution with pure synthetic data. <i>IEEE/CVF International Conference on Computer Vision Workshops</i>, 1905–1914.</li><li>Zhou, S., Chan, K. C. K., Li, C. y Loy, C. C. (2022). Towards robust blind face restoration with codebook lookup transformer. <i>Advances in Neural Information Processing Systems</i>, 35, 30599–30611.</li></ol>
+  </div>
+</section>
+</main>
+
+<div style="max-width:1024px;margin:48px auto;padding:0 22px;"><h2 style="font-size:22px;margin:0 0 14px;">Otras restauraciones</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));grid-auto-rows:1fr;"><li style="display:block;"><a href="https://javierortizzamora.es/debate-1993-aznar-gonzalez/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(0,100%,94%);border:1px solid hsl(0,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Debate González–Aznar 1993, en 4K y 50 fps</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-raphael-eurovision-1966/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(36,100%,94%);border:1px solid hsl(36,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Raphael en Eurovisión 1966, en color y 4K</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-karina-eurovision-1971/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(72,100%,94%);border:1px solid hsl(72,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Karina en Eurovisión 1971, en 4K y 50 fps</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-intro-antena-3-1989/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(108,100%,94%);border:1px solid hsl(108,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Intro de Antena 3 (1989) en 4K</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-sabado-cine-1989/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(144,100%,94%);border:1px solid hsl(144,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Cabecera de Sábado Cine (TVE, 1989) en 4K</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-sesion-de-noche-1991/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(180,100%,94%);border:1px solid hsl(180,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Cabecera de Sesión de noche (TVE, 1991) en 4K</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-antena-3-noticias-1992/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(216,100%,94%);border:1px solid hsl(216,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Antena 3 Noticias (1992) en 4K</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-canal-9/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(252,100%,94%);border:1px solid hsl(252,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Cabecera de Canal 9 en 4K</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia-cabeceras-informativos/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(288,100%,94%);border:1px solid hsl(288,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Cabeceras de informativos: Antena 3, TVE y Telecinco</a></li><li style="display:block;"><a href="https://javierortizzamora.es/restauracion-ia/" style="display:flex;align-items:center;box-sizing:border-box;height:100%;min-height:76px;padding:14px 18px;background:hsl(324,100%,94%);border:1px solid hsl(324,65%,85%);border-radius:12px;color:#1d1d1f;text-decoration:none;font-weight:600;line-height:1.35;">Todas las restauraciones con IA</a></li></ul></div>
+<div id="jr-pdf" style="max-width:980px;margin:0 auto;padding:8px 22px 64px;"><a href="https://javierortizzamora.es/wp-content/uploads/2026/12/Informe_tecnico_Restauracion_Massiel_Eurovision_1968.pdf" style="display:inline-block;padding:14px 22px;border-radius:980px;background:#0071e3;color:#fff;text-decoration:none;font-weight:600;font-size:17px;" download>Descargar el informe técnico «Restauración Massiel, Eurovisión 1968» (PDF)</a><span style="display:block;font-size:14px;color:#6e6e73;margin-top:8px;">12 páginas, 1,8 MB.</span><a href="https://github.com/javierortizzamora/IA/tree/main/remasterizaciones/massiel-1968-4k" style="display:inline-block;margin-top:14px;font-size:15px;">Código y medidas en GitHub (zip con contraseña)</a></div>
+<footer class="pie">
+  <p>© Javier Ortiz Zamora · Universidad de Alicante · Contacto: <a href="mailto:javier.ortiz@ua.es">javier.ortiz@ua.es</a></p>
+  <p>Material original: actuación de Massiel en Eurovisión 1968. © sus titulares. Uso exclusivo en docencia e investigación universitaria. La restauración de caras reconstruye textura con un modelo generativo.</p>
+  <p><a href="https://javierortizzamora.es/">javierortizzamora.es</a> · <a href="https://javierortizzamora.es/restauracion-ia/">← Volver a todas las restauraciones con IA</a></p>
+</footer>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script>
+(function(){
+  if(window.__jrInitM) return; window.__jrInitM=1;
+  document.querySelectorAll('#jr .jr-dual').forEach(function(box){
+    var vs=box.querySelectorAll('video'); var o=vs[0], r=vs[1]; if(!o||!r) return;
+    var play=box.querySelector('.jr-play'), seek=box.querySelector('.jr-seek'), tm=box.querySelector('.jr-time'), mu=box.querySelector('.jr-mute');
+    var dragging=false, soundOn='r';
+    function fmt(s){s=Math.max(0,s||0);var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+(x<10?'0':'')+x;}
+    function dur(){return r.duration||12;}
+    function setT(t){try{r.currentTime=t;o.currentTime=t;}catch(e){}}
+    function ui(){ if(!dragging) seek.value=Math.round(1000*(r.currentTime/dur())); tm.textContent=fmt(r.currentTime)+' / '+fmt(dur()); }
+    function pl(v){var p=v.play(); if(p){p.catch(function(){});}}
+    function setSound(){ o.muted=(soundOn!=='o'); r.muted=(soundOn!=='r'); mu.textContent='Sonido: '+(soundOn==='r'?'restaurado':'original'); mu.setAttribute('aria-pressed',soundOn==='o'?'true':'false'); }
+    setSound();
+    play.addEventListener('click',function(){
+      if(r.paused){ if(r.ended){setT(0);} o.currentTime=r.currentTime; pl(r); pl(o); play.textContent='❚❚ Pausa'; play.setAttribute('aria-label','Pausar los dos vídeos'); }
+      else { r.pause(); o.pause(); play.textContent='▶ Reproducir'; play.setAttribute('aria-label','Reproducir los dos vídeos'); }
+    });
+    [o,r].forEach(function(v){ v.addEventListener('click',function(){play.click();}); });
+    r.addEventListener('timeupdate',function(){ ui(); if(r.paused){return;} if(Math.abs(o.currentTime-r.currentTime)>0.12){ try{o.currentTime=r.currentTime;}catch(e){} } });
+    r.addEventListener('ended',function(){ o.pause(); play.textContent='▶ Reproducir'; });
+    r.addEventListener('waiting',function(){ o.pause(); });
+    r.addEventListener('playing',function(){ if(!r.paused) pl(o); });
+    o.addEventListener('waiting',function(){ if(r.paused){return;} r.pause(); var f=function(){o.removeEventListener('playing',f); pl(r);}; o.addEventListener('playing',f); });
+    seek.addEventListener('input',function(){ dragging=true; var t=dur()*seek.value/1000; setT(t); tm.textContent=fmt(t)+' / '+fmt(dur()); });
+    seek.addEventListener('change',function(){ dragging=false; });
+    mu.addEventListener('click',function(){ soundOn=(soundOn==='r'?'o':'r'); setSound(); });
+    r.addEventListener('loadedmetadata',ui);
+  });
+})();
+</script>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://javierortizzamora.es/restauracion-ia-massiel-eurovision-1968/#article",
+   "headline": "Massiel en Eurovisión 1968: restauración de caras y 4K a 50 fps con IA",
+   "description": "Informe técnico de Javier Ortiz Zamora: la actuación de Massiel («La, la, la», Eurovisión 1968) restaurada con IA a 4K y 50 fps, con comparación antes y después, método, medidas y bibliografía.",
+   "image": "https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-miniatura.jpg",
+   "datePublished": "2026-12-11T08:30:00+01:00",
+   "inLanguage": "es-ES",
+   "author": {
+    "@id": "https://javierortizzamora.es/#person"
+   },
+   "publisher": {
+    "@id": "https://javierortizzamora.es/#person"
+   },
+   "mainEntityOfPage": "https://javierortizzamora.es/restauracion-ia-massiel-eurovision-1968/",
+   "keywords": "Massiel Eurovisión 1968 restauración, La la la, restauración de vídeo con IA, 4K, 50 fps, restauración de caras, Real-ESRGAN, CodeFormer, Javier Ortiz Zamora",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://javierortizzamora.es/restauracion-ia/#webpage",
+    "url": "https://javierortizzamora.es/restauracion-ia/",
+    "name": "Restauración IA de televisión en 4K"
+   },
+   "video": {
+    "@id": "https://javierortizzamora.es/restauracion-ia-massiel-eurovision-1968/#video-1"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://javierortizzamora.es/restauracion-ia-massiel-eurovision-1968/#video-1",
+   "name": "Massiel, «La, la, la» (Eurovisión 1968), restaurada a 4K y 50 fps",
+   "description": "Fragmento de 12 s de la actuación de Massiel en Eurovisión 1968 restaurado con inteligencia artificial por Javier Ortiz Zamora (Universidad de Alicante), junto al original.",
+   "thumbnailUrl": "https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-miniatura.jpg",
+   "contentUrl": "https://javierortizzamora.es/wp-content/uploads/2026/12/massiel1968-despues_96.mp4",
+   "uploadDate": "2026-12-11T08:30:00+01:00",
+   "duration": "PT12S",
+   "inLanguage": "es-ES",
+   "creator": {
+    "@id": "https://javierortizzamora.es/#person"
+   }
+  }
+ ]
+}
+</script>
+<!-- /wp:html -->
