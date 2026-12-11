@@ -376,12 +376,12 @@ JR_MEZCLA_CARA=0.7 python remaster4k.py Massiel_La_la_la_mitad_960x720.mp4 --mod
     var play=box.querySelector('.jr-play'), seek=box.querySelector('.jr-seek'), tm=box.querySelector('.jr-time'), mu=box.querySelector('.jr-mute');
     var want=false, dragging=false, soundOn=true, DUR=parseFloat(box.getAttribute('data-dur'))||30;
     function fmt(s){s=Math.max(0,s||0);var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+(x<10?'0':'')+x;}
-    function dur(){return (r.duration && isFinite(r.duration))?r.duration:DUR;}
+    function dur(){var d=r.duration; return isFinite(d) ? (d>0 ? d : DUR) : DUR;}
     function ui(){ if(!dragging) seek.value=Math.round(1000*(r.currentTime/dur())); tm.textContent=fmt(r.currentTime)+' / '+fmt(dur()); }
     function label(){ play.textContent=want?'❚❚ Pausa':'▶ Reproducir'; play.setAttribute('aria-label',want?'Pausar los dos vídeos':'Reproducir los dos vídeos'); }
     function setSound(){ o.muted=true; r.muted=!soundOn; mu.textContent='Sonido: '+(soundOn?'activado':'silenciado'); mu.setAttribute('aria-pressed',soundOn?'false':'true'); }
-    function pl(v){ try{ var p=v.play(); if(p && p.catch){p.catch(function(){});} }catch(e){} }
-    function ready(){ return r.readyState>=3 && o.readyState>=3 && !r.seeking && !o.seeking; }
+    function pl(v){ try{ var p=v.play(); p.catch(function(){}); }catch(e){} }
+    function ready(){ if(r.readyState<3){return false;} if(o.readyState<3){return false;} if(r.seeking){return false;} if(o.seeking){return false;} return true; }
     function go(){ if(!want) return; if(ready()){ pl(r); pl(o); } else { r.pause(); o.pause(); } }
     function stop(){ want=false; r.pause(); o.pause(); label(); }
     function setT(t){ try{ r.currentTime=t; o.currentTime=t; }catch(e){} ui(); }
@@ -397,7 +397,7 @@ JR_MEZCLA_CARA=0.7 python remaster4k.py Massiel_La_la_la_mitad_960x720.mp4 --mod
       v.addEventListener('canplay',go); v.addEventListener('canplaythrough',go); v.addEventListener('seeked',go); v.addEventListener('playing',go);
       v.addEventListener('waiting',function(){ if(want){ r.pause(); o.pause(); } });
     });
-    r.addEventListener('timeupdate',function(){ ui(); if(want && !r.paused && Math.abs(o.currentTime-r.currentTime)>0.25){ try{o.currentTime=r.currentTime;}catch(e){} } });
+    r.addEventListener('timeupdate',function(){ ui(); if(!want){return;} if(r.paused){return;} if(Math.abs(o.currentTime-r.currentTime)>0.25){ try{o.currentTime=r.currentTime;}catch(e){} } });
     r.addEventListener('ended',function(){ o.pause(); stop(); });
     seek.addEventListener('input',function(){ dragging=true; var t=dur()*seek.value/1000; setT(t); tm.textContent=fmt(t)+' / '+fmt(dur()); });
     seek.addEventListener('change',function(){ dragging=false; go(); });
